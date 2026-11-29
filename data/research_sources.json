@@ -1,0 +1,102 @@
+[
+  {
+    "id": "src-nist-csf-2",
+    "title": "NIST Cybersecurity Framework (CSF) 2.0 Core & Profiles",
+    "url": "https://www.nist.gov/cyberframework",
+    "publisher": "National Institute of Standards and Technology (NIST)",
+    "kind": "standard",
+    "domains": ["Cybersecurity & GRC", "Cloud & DevOps"],
+    "summary": "Authoritative six-function cybersecurity governance standard (Govern, Identify, Protect, Detect, Respond, Recover).",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-owasp-asvs",
+    "title": "OWASP Application Security Verification Standard (ASVS)",
+    "url": "https://owasp.org/www-project-application-security-verification-standard/",
+    "publisher": "OWASP Foundation",
+    "kind": "standard",
+    "domains": ["Cybersecurity & GRC", "Software & Systems"],
+    "summary": "Open verification framework for designing, building, and testing secure web applications and APIs.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-uci-ml",
+    "title": "UCI Machine Learning Repository",
+    "url": "https://archive.ics.uci.edu/",
+    "publisher": "UC Irvine",
+    "kind": "dataset",
+    "domains": ["Data & AI", "Science & Research", "Commerce & Finance"],
+    "summary": "Curated, documented public benchmark datasets for supervised, unsupervised, and time-series modeling.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-physionet",
+    "title": "PhysioNet Open Biomedical Signal & Clinical Datasets",
+    "url": "https://physionet.org/about/database/",
+    "publisher": "MIT Laboratory for Computational Physiology",
+    "kind": "dataset",
+    "domains": ["Healthcare Technology", "Embedded & Electronics", "Data & AI"],
+    "summary": "Publicly accessible physiological waveforms (ECG/PPG) and de-identified clinical data for research.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-who-gho",
+    "title": "WHO Global Health Observatory (GHO) Open Data",
+    "url": "https://www.who.int/data/gho",
+    "publisher": "World Health Organization",
+    "kind": "dataset",
+    "domains": ["Healthcare Technology", "Data & AI", "Science & Research"],
+    "summary": "Open health indicators and population-level statistics across countries and time periods.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-data-gov-in",
+    "title": "Open Government Data (OGD) Platform India",
+    "url": "https://data.gov.in/",
+    "publisher": "National Informatics Centre (NIC), India",
+    "kind": "dataset",
+    "domains": ["Data & AI", "Commerce & Finance", "Business & Management"],
+    "summary": "Publicly released datasets across Indian education, transport, finance, energy, and public health.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-freertos-ref",
+    "title": "FreeRTOS Kernel & Peripheral Interface Documentation",
+    "url": "https://www.freertos.org/Documentation/00-Overview",
+    "publisher": "FreeRTOS / AWS",
+    "kind": "official_docs",
+    "domains": ["Embedded & Electronics"],
+    "summary": "Reference specification for deterministic real-time task scheduling, queues, interrupts, and memory safety.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-w3c-wcag",
+    "title": "W3C Web Content Accessibility Guidelines (WCAG) 2.2",
+    "url": "https://www.w3.org/TR/WCAG22/",
+    "publisher": "W3C",
+    "kind": "standard",
+    "domains": ["Product & Design", "Software & Systems"],
+    "summary": "International technical standard for accessible web interfaces across keyboard, screen reader, and visual contrast.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-postgres-manual",
+    "title": "PostgreSQL Current Reference Manual (Query Planner & MVCC)",
+    "url": "https://www.postgresql.org/docs/current/index.html",
+    "publisher": "PostgreSQL Global Development Group",
+    "kind": "official_docs",
+    "domains": ["Software & Systems", "Data & AI", "Cloud & DevOps"],
+    "summary": "Official reference for relational modeling, EXPLAIN ANALYZE diagnostics, locking, and transactional isolation.",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "src-cncf-observability",
+    "title": "OpenTelemetry Official Specification & Instrumentation Docs",
+    "url": "https://opentelemetry.io/docs/",
+    "publisher": "Cloud Native Computing Foundation (CNCF)",
+    "kind": "official_docs",
+    "domains": ["Cloud & DevOps", "Software & Systems"],
+    "summary": "Vendor-neutral telemetry specification for distributed traces, metrics, and structured logs.",
+    "lastVerified": "2026-11-29"
+  }
+]

@@ -1,0 +1,26 @@
+# Optional Supabase Free-Tier Keep-Alive
+# Supabase pauses free-tier databases after 7 days without DB reads/writes.
+# Configure SUPABASE_URL and SUPABASE_ANON_KEY in GitHub Repository Secrets
+# if you want this scheduled ping every 4 days to keep the project awake.
+
+name: Supabase Free-Tier Keep-Alive
+
+on:
+  schedule:
+    - cron: '0 6 */4 * *'
+  workflow_dispatch:
+
+jobs:
+  ping-db:
+    runs-on: ubuntu-latest
+    if: ${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_ANON_KEY != '' }}
+    steps:
+      - name: Execute lightweight read query against roles catalog
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
+        run: |
+          curl --fail --silent --show-error \
+            "${SUPABASE_URL}/rest/v1/roles?select=id&limit=1" \
+            -H "apikey: ${SUPABASE_ANON_KEY}" \
+            -H "Authorization: Bearer ${SUPABASE_ANON_KEY}"

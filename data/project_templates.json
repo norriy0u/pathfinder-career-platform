@@ -1,0 +1,282 @@
+[
+  {
+    "id": "proj-grc-risk-register-nist",
+    "roleIds": ["role-grc-specialist", "role-cyber-soc", "role-appsec-eng"],
+    "title": "NIST CSF 2.0 Controls Assessment & Live Risk Register Case Study",
+    "problemStatement": "Early-stage SaaS teams often ship fast without mapping which technical controls actually mitigate high-likelihood failure modes like broken tenant access or leaked secrets.",
+    "whyItMatters": "Demonstrates real GRC engineering judgment: translating technical architecture into auditable risk scores, control gaps, and developer-ready remediation tickets.",
+    "targetRequirementsDemonstrated": ["Risk Assessment", "Security Controls", "Compliance", "Stakeholder Communication"],
+    "roleRelevance": "Directly mirrors entry-level GRC and Security Analyst deliverables: control mapping, risk exception tracking, and executive summaries.",
+    "skillsDeveloped": ["Risk Assessment", "Security Controls", "Compliance", "Stakeholder Communication"],
+    "tools": ["NIST CSF 2.0", "Markdown / Spreadsheet Matrix", "OWASP ASVS Checklist", "SQLite/Postgres Audit Query"],
+    "deliverable": "A versioned Risk Register + 12-control NIST CSF 2.0 Gap Assessment Report + 3 sample engineering remediation tickets.",
+    "portfolioPresentationGuide": "Lead with the highest-severity risk you uncovered, show your exact likelihood × impact scoring rubric, and include a before/after control verification snippet.",
+    "variants": {
+      "beginner": "Assess an open-source sample web app against 8 core NIST CSF Protect/Detect controls and score inherent vs residual risk.",
+      "intermediate": "Include a repeatable SQL/script check verifying RBAC/RLS or secret hygiene alongside a vendor risk questionnaire template.",
+      "advanced": "Automate continuous control evidence snapshots in GitHub Actions CI that emit a timestamped compliance artifact."
+    },
+    "estimatedHours": 10,
+    "researchSourceIds": ["src-nist-csf-2", "src-owasp-asvs"]
+  },
+  {
+    "id": "proj-embedded-sensor-protocol",
+    "roleIds": ["role-embedded-fw", "role-iot-hw-sw"],
+    "title": "Deterministic Ring-Buffer Sensor Firmware & Framed Serial Protocol",
+    "problemStatement": "Noisy serial lines and blocking polling loops silently drop sensor packets or corrupt shared buffers in resource-constrained microcontrollers.",
+    "whyItMatters": "Employers evaluate embedded candidates on memory safety, deterministic timing, CRC validation, and protocol debugging — even when tested via hardware-in-the-loop or host C simulation.",
+    "targetRequirementsDemonstrated": ["Embedded C", "Serial Protocols (I2C/SPI/UART)", "Microcontrollers", "Firmware Debugging"],
+    "roleRelevance": "Exhibits core firmware discipline: fixed-size buffers, interrupt-safe queues, checksum framing, and reproducible tests.",
+    "skillsDeveloped": ["Embedded C", "Serial Protocols (I2C/SPI/UART)", "Firmware Debugging", "RTOS"],
+    "tools": ["C99/C11", "FreeRTOS or Host POSIX Simulator", "GCC/Clang AddressSanitizer", "UART/I2C Packet Decoder"],
+    "deliverable": "Modular C firmware library with lock-free/ISR-safe ring buffer, CRC-8 packet framing, fault-injection unit tests, and timing trace notes.",
+    "portfolioPresentationGuide": "Show a state-machine diagram, memory footprint (`size` output showing zero heap `malloc`), and injected corrupted-frame recovery test logs.",
+    "variants": {
+      "beginner": "Build and test a fixed-capacity UART ring buffer + CRC-8 packet parser in pure C on host/PC.",
+      "intermediate": "Port to FreeRTOS tasks/queues (or ESP32/STM32) polling an I2C sensor with watchdog & bus-lockup recovery.",
+      "advanced": "Add DMA double-buffering, low-power sleep duty cycling, and automated HIL regression scripts."
+    },
+    "estimatedHours": 12,
+    "researchSourceIds": ["src-freertos-ref"]
+  },
+  {
+    "id": "proj-healthtech-biosignal-monitor",
+    "roleIds": ["role-health-informatics", "role-medtech-qa", "role-ml-ai-eng"],
+    "title": "Open Biosignal Quality Monitor & Failure-Mode Traceability Study",
+    "problemStatement": "Wearable and clinical monitoring algorithms frequently fire false alarms when motion artifacts or sensor dropouts occur without signal-quality gating.",
+    "whyItMatters": "Combines honest signal/data analysis with clinical safety thinking and regulatory traceability using open PhysioNet data.",
+    "targetRequirementsDemonstrated": ["Health Informatics", "Statistics", "Medical Device QA", "Healthcare Compliance"],
+    "roleRelevance": "Proves you respect both quantitative precision and patient-safety verification standards rather than chasing uncalibrated accuracy.",
+    "skillsDeveloped": ["Health Informatics", "Statistics", "Risk Assessment", "Medical Device QA"],
+    "tools": ["Python / Pandas", "PhysioNet Public Waveforms", "Hazard Traceability Matrix", "WHO Indicator Reference"],
+    "deliverable": "Reproducible notebook/script computing signal-quality flags on public ECG/PPG data + a 6-hazard FDA-style traceability & mitigation table.",
+    "portfolioPresentationGuide": "Highlight false-alarm reduction metrics, explicit failure conditions where the monitor abstains safely, and de-identification hygiene.",
+    "variants": {
+      "beginner": "Compute missingness and out-of-range artifact flags on a public PhysioNet/WHO CSV and document 5 clinical hazards.",
+      "intermediate": "Build an automated Python test harness testing heart-rate anomaly alerts under synthetic noise injection.",
+      "advanced": "Package a reproducible FastAPI inspection viewer with full requirement-to-test traceability logs."
+    },
+    "estimatedHours": 10,
+    "researchSourceIds": ["src-physionet", "src-who-gho"]
+  },
+  {
+    "id": "proj-analytics-decision-memo",
+    "roleIds": ["role-data-analyst", "role-pm-tech", "role-analytics-eng"],
+    "title": "Public Dataset Teardown, Cohort SQL Audit & Decision Memo",
+    "problemStatement": "Dashboards often display vanity totals without documenting denominator drift, missing-data bias, or what concrete decision should change.",
+    "whyItMatters": "Hiring managers look for analysts and PMs who question data quality first and tie metrics directly to an actionable decision.",
+    "targetRequirementsDemonstrated": ["SQL", "Statistics", "Data Visualization", "Stakeholder Communication"],
+    "roleRelevance": "Shows analytical rigor end-to-end: raw SQL cleaning, outlier sensitivity checks, clean charts, and a 1-page decision memo.",
+    "skillsDeveloped": ["SQL", "Statistics", "Data Visualization", "Stakeholder Communication"],
+    "tools": ["PostgreSQL / SQLite", "Python / Pandas", "Open Government Data / UCI", "Markdown Memo"],
+    "deliverable": "Reproducible SQL query pack + anomaly log + 2-chart executive memo stating explicit caveats and one testable recommendation.",
+    "portfolioPresentationGuide": "Open with the decision question, show one table of data anomalies you caught before plotting, and state what remains uncertain.",
+    "variants": {
+      "beginner": "Audit 1 public CSV in SQLite/Postgres with 5 data-quality queries and summarize 2 clean findings.",
+      "intermediate": "Build cohort retention / period-over-period comparisons with confidence intervals and sensitivity checks.",
+      "advanced": "Add automated dbt/SQL assertion tests and an interactive public dashboard."
+    },
+    "estimatedHours": 8,
+    "researchSourceIds": ["src-data-gov-in", "src-uci-ml", "src-postgres-manual"]
+  },
+  {
+    "id": "proj-backend-rate-limited-gateway",
+    "roleIds": ["role-backend-swe", "role-appsec-eng", "role-fullstack-swe"],
+    "title": "Schema-Validated API Gateway with SSRF Guard & Per-User Quota Limiter",
+    "problemStatement": "Real production backends must safely fetch external resources, enforce per-tenant quotas, validate untrusted inputs, and survive upstream 429 failures gracefully.",
+    "whyItMatters": "Directly demonstrates production backend and AppSec engineering maturity well beyond basic CRUD tutorials.",
+    "targetRequirementsDemonstrated": ["REST APIs", "PostgreSQL", "Authentication", "Web Security"],
+    "roleRelevance": "Addresses core backend/AppSec interview themes: rate limiting, SSRF defense, SQL tenant isolation, and fault tolerance.",
+    "skillsDeveloped": ["Node.js", "REST APIs", "PostgreSQL", "Web Security", "Authentication"],
+    "tools": ["TypeScript", "Node.js", "PostgreSQL / SQLite", "Zod", "Vitest"],
+    "deliverable": "Tested API service featuring DNS/IP SSRF blocking, Postgres-backed rate counters, strict Zod validation, and unit/integration tests.",
+    "portfolioPresentationGuide": "Show the trust-boundary diagram, automated tests blocking `169.254.169.254` & redirect bypasses, and P95 latency notes.",
+    "variants": {
+      "beginner": "Implement a schema-validated REST endpoint with SQLite persistence and fixed-window rate limit tests.",
+      "intermediate": "Add strict SSRF DNS-resolution & redirect-hop guard plus row-level tenant isolation tests.",
+      "advanced": "Add OpenTelemetry traces, idempotency keys, and PostgreSQL EXPLAIN ANALYZE indexing proof."
+    },
+    "estimatedHours": 11,
+    "researchSourceIds": ["src-owasp-asvs", "src-postgres-manual"]
+  },
+  {
+    "id": "proj-fullstack-evidence-ledger",
+    "roleIds": ["role-fullstack-swe", "role-mobile-dev"],
+    "title": "Full-Stack Typed Workspace with Offline-Safe State & E2E Tests",
+    "problemStatement": "Many student web apps break on slow connections, allow unvalidated state mutations, and lack end-to-end automated regression verification.",
+    "whyItMatters": "Proves end-to-end ownership from relational schema and typed REST endpoints down to accessible React forms and Playwright CI checks.",
+    "targetRequirementsDemonstrated": ["TypeScript", "React", "REST APIs", "SQL", "Automated Testing"],
+    "roleRelevance": "Covers the full vertical slice full-stack teams hire for.",
+    "skillsDeveloped": ["TypeScript", "React", "REST APIs", "SQL", "Automated Testing"],
+    "tools": ["React", "TypeScript", "PostgreSQL / SQLite", "Playwright", "GitHub Actions"],
+    "deliverable": "Deployed full-stack web app with authenticated persistence, responsive 360px–1280px UI, and passing Playwright + unit test suite.",
+    "portfolioPresentationGuide": "Walk through one vertical slice (UI form → Zod validation → DB constraint → E2E reload persistence test).",
+    "variants": {
+      "beginner": "Single-resource typed React + SQLite app with Zod validation and 3 unit tests.",
+      "intermediate": "Multi-user auth isolation, loading/error/empty states, and Playwright persistence tests.",
+      "advanced": "CI pipeline running lint, typecheck, Playwright, accessibility audit, and secret scan."
+    },
+    "estimatedHours": 14,
+    "researchSourceIds": ["src-w3c-wcag", "src-postgres-manual"]
+  },
+  {
+    "id": "proj-accessible-design-system",
+    "roleIds": ["role-frontend-eng", "role-ux-designer"],
+    "title": "WCAG 2.2 Accessible Component Kit & Usability Iteration Case Study",
+    "problemStatement": "Visual component libraries often ship inaccessible keyboard traps, color-only status badges, and missing empty/error states.",
+    "whyItMatters": "Shows disciplined UI engineering and UX craft backed by verifiable axe-core audits and real usability notes.",
+    "targetRequirementsDemonstrated": ["Accessibility", "UI Systems", "UX Research", "React"],
+    "roleRelevance": "Sets frontend and UX portfolios apart by proving usability and WCAG compliance with evidence.",
+    "skillsDeveloped": ["Accessibility", "UI Systems", "UX Research", "React", "TypeScript"],
+    "tools": ["React", "Tailwind CSS", "W3C WCAG 2.2", "Playwright + axe-core"],
+    "deliverable": "Reusable accessible component primitives (stepper, modal, semantic status badges, responsive nav) + 2-user usability test log.",
+    "portfolioPresentationGuide": "Show before/after keyboard focus order, contrast ratios, and zero-violation axe test output.",
+    "variants": {
+      "beginner": "Audit an existing flow against WCAG 2.2 AA and rebuild 4 accessible form/badge primitives.",
+      "intermediate": "Build a responsive multi-step stepper with keyboard shortcuts and automated axe-core CI check.",
+      "advanced": "Publish documented design tokens + moderated 3-participant usability findings."
+    },
+    "estimatedHours": 9,
+    "researchSourceIds": ["src-w3c-wcag"]
+  },
+  {
+    "id": "proj-data-quality-pipeline",
+    "roleIds": ["role-data-engineer", "role-analytics-eng"],
+    "title": "Idempotent Ingestion Pipeline with Automated Schema & Anomaly Gates",
+    "problemStatement": "Silent upstream schema changes or duplicate batch runs routinely corrupt downstream analytics dashboards.",
+    "whyItMatters": "Demonstrates production data engineering discipline: idempotency, relational modeling, and automated data-quality assertions.",
+    "targetRequirementsDemonstrated": ["SQL", "Python", "Data Modeling", "CI/CD"],
+    "roleRelevance": "Mirrors day-to-day data & analytics engineering expectations.",
+    "skillsDeveloped": ["SQL", "Python", "Data Modeling", "Docker", "CI/CD"],
+    "tools": ["Python", "PostgreSQL / DuckDB", "Docker", "GitHub Actions"],
+    "deliverable": "Containerized ETL pipeline ingesting open government CSVs into normalized tables with automated uniqueness, null, and range tests.",
+    "portfolioPresentationGuide": "Demonstrate running the pipeline twice back-to-back with identical row counts plus a caught bad-row quarantine log.",
+    "variants": {
+      "beginner": "Python + SQLite loader with idempotent upsert and 4 SQL quality checks.",
+      "intermediate": "Dimensional star schema in Postgres + Docker Compose + CI test run.",
+      "advanced": "Incremental watermarks, lineage docs, and query-plan optimization report."
+    },
+    "estimatedHours": 11,
+    "researchSourceIds": ["src-data-gov-in", "src-postgres-manual"]
+  },
+  {
+    "id": "proj-ml-leakage-free-eval",
+    "roleIds": ["role-ml-ai-eng"],
+    "title": "Leakage-Free Tabular/NLP Benchmark & Calibrated Evaluation Harness",
+    "problemStatement": "Many ML demos report inflated accuracy due to train/test leakage or ignore error slices and abstention thresholds.",
+    "whyItMatters": "Shows applied ML engineering maturity: disciplined baselines, reproducible evaluation splits, and honest error analysis.",
+    "targetRequirementsDemonstrated": ["Python", "Machine Learning", "Model Evaluation", "Statistics"],
+    "roleRelevance": "Directly aligns with technical ML & AI engineering interviews.",
+    "skillsDeveloped": ["Python", "Machine Learning", "Model Evaluation", "Statistics", "REST APIs"],
+    "tools": ["Python", "scikit-learn", "UCI ML Repository", "FastAPI / Zod"],
+    "deliverable": "Reproducible benchmark comparing rule baseline vs calibrated ML model across stratified splits, plus sliced error report.",
+    "portfolioPresentationGuide": "Highlight a case where the model failed on a subgroup and how your validation harness caught leakage.",
+    "variants": {
+      "beginner": "Clean scikit-learn Pipeline benchmark on a UCI dataset comparing dummy baseline vs logistic regression.",
+      "intermediate": "Add precision/recall curves, calibration check, and subgroup error breakdown.",
+      "advanced": "Serve schema-validated predictions via FastAPI with latency & fallback tests."
+    },
+    "estimatedHours": 11,
+    "researchSourceIds": ["src-uci-ml"]
+  },
+  {
+    "id": "proj-soc-log-triage-lab",
+    "roleIds": ["role-cyber-soc"],
+    "title": "Automated Auth & Web Log Triage Parser + Incident Playbook",
+    "problemStatement": "Tier-1 analysts waste hours manually grepping noisy SSH/Nginx logs without structured correlation or containment timelines.",
+    "whyItMatters": "Demonstrates practical blue-team signal extraction and clear incident documentation.",
+    "targetRequirementsDemonstrated": ["SIEM & Log Analysis", "Linux", "Incident Response", "Network Security"],
+    "roleRelevance": "Provides tangible SOC investigation evidence rather than passive video certificates.",
+    "skillsDeveloped": ["SIEM & Log Analysis", "Linux", "Incident Response", "Python"],
+    "tools": ["Linux CLI / Python", "Synthetic & Public Auth/HTTP Logs", "CISA IR Checklist"],
+    "deliverable": "Python log correlator flagging brute-force-to-success sequences + a 1-page structured incident timeline & containment note.",
+    "portfolioPresentationGuide": "Include anonymized sample logs, false-positive tuning notes, and exact timeline reconstruction.",
+    "variants": {
+      "beginner": "Analyze 500 synthetic Nginx/SSH log lines via awk/grep/Python and write an incident summary.",
+      "intermediate": "Build a reusable Python alert correlator outputting JSON incident summaries with severity rules.",
+      "advanced": "Add Dockerized local ELK/Loki log ingestion and documented detection rules."
+    },
+    "estimatedHours": 9,
+    "researchSourceIds": ["src-nist-csf-2"]
+  },
+  {
+    "id": "proj-cicd-container-guardrails",
+    "roleIds": ["role-cloud-devops", "role-sre", "role-qa-automation"],
+    "title": "Hardened Multi-Stage Container & Automated CI Security/Test Gate",
+    "problemStatement": "Shipping without automated test gates, non-root containers, or secret scanning lets regressions and leaked keys reach production.",
+    "whyItMatters": "Demonstrates reliable DevOps/SRE/QA engineering with verifiable CI logs.",
+    "targetRequirementsDemonstrated": ["Docker", "CI/CD", "Linux", "Observability"],
+    "roleRelevance": "Shows hands-on ownership of release safety and production telemetry.",
+    "skillsDeveloped": ["Docker", "CI/CD", "Linux", "Observability", "Automated Testing"],
+    "tools": ["Docker", "GitHub Actions", "OpenTelemetry", "Playwright / Vitest"],
+    "deliverable": "Multi-stage non-root Dockerfile + GitHub Actions pipeline (lint, test, secret scan) + structured healthcheck/SLO doc.",
+    "portfolioPresentationGuide": "Show container image size drop (before vs after), passing CI gate screenshots, and SLO error-budget calculation.",
+    "variants": {
+      "beginner": "Write a multi-stage Dockerfile + basic CI workflow running automated tests on PR.",
+      "intermediate": "Add secret scanning, non-root user, healthcheck probe, and SLO latency spec.",
+      "advanced": "Add Kubernetes Deployment/Service manifests with readiness probes and OpenTelemetry trace export."
+    },
+    "estimatedHours": 10,
+    "researchSourceIds": ["src-cncf-observability"]
+  },
+  {
+    "id": "proj-finance-unit-economics",
+    "roleIds": ["role-finance-analyst"],
+    "title": "Public Company Unit Economics & Cash-Flow Sensitivity Workbook",
+    "problemStatement": "Headline revenue growth can obscure deteriorating working capital or fragile contribution margins.",
+    "whyItMatters": "Shows practical Commerce/Finance analysis grounded in real audited annual reports.",
+    "targetRequirementsDemonstrated": ["Financial Statements", "Excel & Spreadsheets", "Financial Modeling", "Stakeholder Communication"],
+    "roleRelevance": "Proves spreadsheet precision and clear financial narrative skills.",
+    "skillsDeveloped": ["Financial Statements", "Excel & Spreadsheets", "Financial Modeling"],
+    "tools": ["Public Annual Reports", "Google Sheets / Excel", "Sensitivity Tables"],
+    "deliverable": "3-statement summary + working capital check + base/bull/bear sensitivity model with a 1-page analyst memo.",
+    "portfolioPresentationGuide": "Point out one divergence between Net Income and Operating Cash Flow and explain the driver.",
+    "variants": {
+      "beginner": "Compare 2 years of Income vs Cash Flow statements for 1 public company.",
+      "intermediate": "Build a 3-scenario unit economics sensitivity table with formula audit checks.",
+      "advanced": "Compare 2 peer companies across ROE decomposition and cash conversion cycle."
+    },
+    "estimatedHours": 8,
+    "researchSourceIds": ["src-data-gov-in"]
+  },
+  {
+    "id": "proj-ops-bottleneck-case",
+    "roleIds": ["role-ops-supply-chain", "role-growth-marketing"],
+    "title": "Operational Bottleneck & Funnel Drop-Off Diagnostic Case",
+    "problemStatement": "Teams often add headcount or ad spend to fix slow fulfillment or low conversions without isolating the single bottleneck stage.",
+    "whyItMatters": "Demonstrates structured root-cause quantification and experiment design.",
+    "targetRequirementsDemonstrated": ["Business KPIs", "Excel & Spreadsheets", "A/B Testing", "Stakeholder Communication"],
+    "roleRelevance": "Translates everyday operational or campus workflows into measurable business case studies.",
+    "skillsDeveloped": ["Business KPIs", "Excel & Spreadsheets", "Stakeholder Communication", "A/B Testing"],
+    "tools": ["Spreadsheet Funnel Model", "Process Flowchart", "SOP Template"],
+    "deliverable": "Stage-by-stage cycle-time or conversion waterfall + bottleneck diagnosis + measurable 2-week pilot proposal.",
+    "portfolioPresentationGuide": "Present baseline numbers, bottleneck assumption, and exact metric deciding pilot success.",
+    "variants": {
+      "beginner": "Time and map a 5-step process or landing funnel and quantify the largest drop-off.",
+      "intermediate": "Design a controlled pilot test with explicit guardrail metrics and SOP update.",
+      "advanced": "Build an automated KPI exception tracker flagging SLA breaches."
+    },
+    "estimatedHours": 7,
+    "researchSourceIds": ["src-data-gov-in"]
+  },
+  {
+    "id": "proj-science-reproducible-study",
+    "roleIds": ["role-science-research"],
+    "title": "Reproducible Open-Data Hypothesis & Confounder Audit",
+    "problemStatement": "Observational analyses frequently overclaim causal effects while ignoring missingness, multiple testing, or confounding variables.",
+    "whyItMatters": "Demonstrates scientific integrity, statistical discipline, and reproducible code.",
+    "targetRequirementsDemonstrated": ["Research Methodology", "Statistics", "Python"],
+    "roleRelevance": "Directly showcases research readiness for academic labs or R&D teams.",
+    "skillsDeveloped": ["Research Methodology", "Statistics", "Python"],
+    "tools": ["Python / Jupyter", "WHO GHO or UCI Dataset", "Git"],
+    "deliverable": "Versioned analysis script/notebook testing a clear hypothesis with assumption checks, effect sizes, and explicit limitations.",
+    "portfolioPresentationGuide": "Emphasize what your data CANNOT prove alongside the statistically valid finding.",
+    "variants": {
+      "beginner": "Clean and visualize 1 WHO/UCI dataset with clear descriptive bounds and confounder notes.",
+      "intermediate": "Run hypothesis test + non-parametric sensitivity check in reproducible Python script.",
+      "advanced": "Package automated tests verifying data preprocessing invariants and figure regeneration."
+    },
+    "estimatedHours": 9,
+    "researchSourceIds": ["src-who-gho", "src-uci-ml"]
+  }
+]

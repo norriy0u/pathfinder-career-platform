@@ -1,0 +1,59 @@
+{
+  "advancePersona": {
+    "email": "aarav.demo@pathfinder.local",
+    "fullName": "Aarav Sharma (Sample Persona)",
+    "journeyMode": "advance",
+    "stageLabel": "UG Year 4 (B.Tech CSE)",
+    "location": "Bengaluru, India",
+    "bio": "Final-year CS student transitioning from general web development toward Cybersecurity GRC or Backend Systems.",
+    "hobbies": ["CTF write-up reading", "Organizing campus tech club audits", "Mechanical keyboards"],
+    "interests": ["Application security", "Compliance engineering", "Reliable APIs"],
+    "learningPreferences": ["Hands-on labs", "Official documentation", "Structured checklists"],
+    "weeklyHours": 10,
+    "budgetPreference": "free_only",
+    "timelineWeeks": 10,
+    "constraints": "Final-year semester classes on weekdays; max 10 hrs/week; ₹0 budget for paid courses.",
+    "longTermGoal": "Land an entry-level Security/GRC or Backend role backed by audited projects.",
+    "education": [
+      {
+        "level": "Undergraduate",
+        "degree": "B.Tech Computer Science & Engineering",
+        "institution": "Sample State Technical University",
+        "yearLabel": "Final Year (2026)",
+        "stream": "Computer Science",
+        "coursework": ["Database Management Systems", "Computer Networks", "Operating Systems", "Information Security"]
+      }
+    ],
+    "skills": [
+      { "name": "SQL", "category": "technical", "level": "intermediate", "evidenceStatus": "assessed", "source": "Sample Persona Assessment", "confidence": 0.78 },
+      { "name": "REST APIs", "category": "technical", "level": "intermediate", "evidenceStatus": "project_supported", "source": "Campus Event API Project", "confidence": 0.85 },
+      { "name": "Git", "category": "technical", "level": "intermediate", "evidenceStatus": "demonstrated", "source": "Public Git commits (demo sample)", "confidence": 0.85 },
+      { "name": "Python", "category": "technical", "level": "beginner", "evidenceStatus": "self_reported", "source": "Coursework self-report", "confidence": 0.45 },
+      { "name": "Risk Assessment", "category": "domain", "level": "beginner", "evidenceStatus": "inferred", "source": "Inferred from campus club audit organizing", "confidence": 0.35 },
+      { "name": "Linux", "category": "technical", "level": "beginner", "evidenceStatus": "self_reported", "source": "Lab usage", "confidence": 0.45 }
+    ],
+    "sampleTargetGoal": {
+      "roleId": "role-grc-specialist",
+      "roleTitle": "Junior Security & GRC Analyst",
+      "companyName": "FinSafe Cloud (Illustrative Sample JD)",
+      "industry": "FinTech SaaS",
+      "rawJdText": "FinSafe Cloud is hiring a Junior Security & GRC Analyst to help maintain our security posture as we scale.\n\nResponsibilities:\n- Assist with mapping internal engineering controls to NIST CSF 2.0 and ISO 27001 controls.\n- Maintain the quarterly third-party vendor risk register and document remediation tracking.\n- Review API authentication and logging baselines with backend engineers.\n- Prepare concise compliance status memos for leadership.\n\nRequired Qualifications:\n- Strong foundation in Risk Assessment and Security Controls (IAM, encryption, audit logging).\n- Familiarity with Compliance frameworks such as NIST CSF or ISO 27001.\n- Clear Stakeholder Communication and analytical writing skills.\n- Basic understanding of REST APIs and SQL for querying audit logs.\n\nPreferred Skills:\n- Familiarity with OWASP Web Security principles.\n- Python scripting for evidence collection automation."
+    }
+  },
+  "discoverPersona": {
+    "email": "meera.demo@pathfinder.local",
+    "fullName": "Meera Nair (Sample Persona)",
+    "journeyMode": "discover",
+    "stageLabel": "Class 12 / UG Year 1 Explorer",
+    "location": "Kochi, India",
+    "bio": "Curious about healthcare, solving puzzles, and visual communication, but unsure whether to pursue tech, science, or product design.",
+    "hobbies": ["Editing school science newsletters", "Helping organize community health camps", "Logic puzzles"],
+    "interests": ["Public health", "Human behavior", "Clean visual explanations"],
+    "learningPreferences": ["Small experiments", "Visual examples", "Guided reflection"],
+    "weeklyHours": 6,
+    "budgetPreference": "free_only",
+    "timelineWeeks": 8,
+    "constraints": "Needs zero-cost exploration before picking college electives or degree specialization.",
+    "longTermGoal": "Discover realistic career families that blend analytical problem-solving with human impact."
+  }
+}

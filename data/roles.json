@@ -1,0 +1,808 @@
+[
+  {
+    "id": "role-fullstack-swe",
+    "slug": "fullstack-software-engineer",
+    "title": "Full-Stack Software Engineer",
+    "family": "Software Engineering",
+    "domain": "Software & Systems",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Designs, builds, and maintains both user-facing web interfaces and server-side APIs/databases with end-to-end ownership.",
+    "dayToDay": [
+      "Implement accessible UI components and state flows in TypeScript/React",
+      "Design REST/JSON APIs with validation, authentication, and SQL persistence",
+      "Write unit and integration tests, review PRs, and debug production issues"
+    ],
+    "educationPathways": [
+      "B.Tech/B.E. or B.Sc. in CS/IT, or any degree paired with verifiable deployed projects",
+      "Self-taught / bootcamp route focused on typed web fundamentals, SQL, and automated testing"
+    ],
+    "tradeOffs": [
+      "Breadth across frontend, backend, and deployment can delay deep specialization early on",
+      "Context-switching between browser quirks and database queries is common"
+    ],
+    "tryItExperiments": [
+      { "title": "Build a 1-endpoint notes app with validation", "duration": "3 hours", "description": "Create a small React form talking to an HTTP endpoint that validates input and persists rows to SQLite/Postgres." },
+      { "title": "Trace a slow network waterfall", "duration": "45 mins", "description": "Open browser DevTools on any public web app, inspect API payloads, and document 2 latency bottlenecks." }
+    ],
+    "requiredSkills": [
+      { "skillName": "TypeScript", "normalizedName": "typescript", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["JavaScript"], "evidenceExpectation": "Strict typed API & UI code without unsafe casts" },
+      { "skillName": "React", "normalizedName": "react", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["TypeScript"], "evidenceExpectation": "Component composition, accessible forms, and async state handling" },
+      { "skillName": "REST APIs", "normalizedName": "rest apis", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "HTTP semantics, validation, auth middleware, error contracts" },
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Schema design, joins, constraints, and indexed queries" },
+      { "skillName": "Automated Testing", "normalizedName": "automated testing", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": ["TypeScript"], "evidenceExpectation": "Unit + end-to-end smoke suite passing in CI" },
+      { "skillName": "Git", "normalizedName": "git", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Clean branch history, PR reviews, conflict resolution" },
+      { "skillName": "Web Security", "normalizedName": "web security", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["REST APIs"], "evidenceExpectation": "XSS/CSRF awareness, input validation, secret hygiene" }
+    ],
+    "resourceIds": ["res-mdn-web", "res-react-docs", "res-ts-handbook", "res-node-learn", "res-postgres-docs", "res-playwright-docs"],
+    "projectTemplateIds": ["proj-fullstack-evidence-ledger"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-backend-swe",
+    "slug": "backend-systems-engineer",
+    "title": "Backend Systems Engineer",
+    "family": "Software Engineering",
+    "domain": "Software & Systems",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Architects reliable server APIs, relational data models, background jobs, authentication boundaries, and scalable services.",
+    "dayToDay": [
+      "Model relational tables, migrations, and query plans for predictable latency",
+      "Build authenticated, rate-limited endpoints and idempotent background workflows",
+      "Instrument logs, error handling, and integration tests"
+    ],
+    "educationPathways": [
+      "CS/IT undergraduate or strong portfolio demonstrating SQL modeling and API concurrency",
+      "Open-source backend contributions or systems coursework"
+    ],
+    "tradeOffs": [
+      "Impact is mostly invisible to non-technical viewers unless backed by clear architecture docs and benchmarks",
+      "On-call incident debugging requires disciplined observability"
+    ],
+    "tryItExperiments": [
+      { "title": "Benchmark an unindexed vs indexed SQL query", "duration": "1.5 hours", "description": "Load 100k synthetic rows into Postgres/SQLite and compare EXPLAIN ANALYZE before and after indexing." }
+    ],
+    "requiredSkills": [
+      { "skillName": "Node.js", "normalizedName": "node.js", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Async request handling, streaming, and error boundaries" },
+      { "skillName": "PostgreSQL", "normalizedName": "postgresql", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["SQL"], "evidenceExpectation": "Transactions, RLS/access policies, and query tuning" },
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Normalized schemas, joins, indexes" },
+      { "skillName": "REST APIs", "normalizedName": "rest apis", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Schema-validated contracts, status codes, rate limits" },
+      { "skillName": "Authentication", "normalizedName": "authentication", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": ["REST APIs"], "evidenceExpectation": "JWT/session validation and authorization checks" },
+      { "skillName": "Docker", "normalizedName": "docker", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Multi-stage containerization for reproducible local builds" },
+      { "skillName": "System Design", "normalizedName": "system design", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["REST APIs", "PostgreSQL"], "evidenceExpectation": "Caching, rate limiting, and failure-mode tradeoffs" }
+    ],
+    "resourceIds": ["res-node-learn", "res-fastapi-docs", "res-postgres-docs", "res-docker-docs", "res-fcc-backend"],
+    "projectTemplateIds": ["proj-backend-rate-limited-gateway"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-frontend-eng",
+    "slug": "frontend-ui-engineer",
+    "title": "Frontend / UI Engineer",
+    "family": "Software Engineering",
+    "domain": "Software & Systems",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Crafts fast, accessible, responsive web interfaces, component systems, and resilient client-side state workflows.",
+    "dayToDay": [
+      "Translate design tokens into reusable, keyboard-accessible UI primitives",
+      "Manage client routing, optimistic updates, loading/error states, and bundle size",
+      "Verify cross-browser responsiveness and WCAG AA contrast"
+    ],
+    "educationPathways": [
+      "Any degree or self-directed track backed by live interactive web apps and accessibility audits"
+    ],
+    "tradeOffs": [
+      "Browser differences and state synchronization bugs require patient testing",
+      "Frontend ecosystem churn makes fundamentals (HTML/CSS/DOM) far more durable than framework trends"
+    ],
+    "tryItExperiments": [
+      { "title": "Keyboard-only navigation audit", "duration": "45 mins", "description": "Navigate your favorite site using only Tab, Enter, and Escape and document 5 focus traps or missing labels." }
+    ],
+    "requiredSkills": [
+      { "skillName": "TypeScript", "normalizedName": "typescript", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["JavaScript"], "evidenceExpectation": "Strongly typed props, hooks, and API responses" },
+      { "skillName": "React", "normalizedName": "react", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["TypeScript"], "evidenceExpectation": "Clean state architecture and reusable hooks" },
+      { "skillName": "Accessibility", "normalizedName": "accessibility", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Semantic HTML, ARIA only when needed, WCAG AA compliance" },
+      { "skillName": "CSS & Design Systems", "normalizedName": "css", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Responsive layouts from 360px to desktop with tokens" },
+      { "skillName": "Automated Testing", "normalizedName": "automated testing", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["React"], "evidenceExpectation": "Playwright E2E flows and axe accessibility checks" }
+    ],
+    "resourceIds": ["res-mdn-web", "res-react-docs", "res-ts-handbook", "res-wcag-w3c", "res-playwright-docs"],
+    "projectTemplateIds": ["proj-accessible-design-system"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-data-analyst",
+    "slug": "data-analyst-bi",
+    "title": "Data Analyst / BI Analyst",
+    "family": "Data & Analytics",
+    "domain": "Data & AI",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Turns messy operational and behavioral datasets into clean queries, clear visual narratives, and evidence-backed business decisions.",
+    "dayToDay": [
+      "Write complex SQL aggregations, window functions, and cohort analyses",
+      "Clean anomalies in Python/Pandas or spreadsheets and document data caveats",
+      "Present metrics and decision recommendations to product or operations teams"
+    ],
+    "educationPathways": [
+      "Engineering, Statistics, Economics, Commerce, or Sciences paired with verifiable SQL/data case studies"
+    ],
+    "tradeOffs": [
+      "80% of the job is cleaning, validating definitions, and aligning stakeholders rather than building dashboards",
+      "Misleading averages or survivorship bias can invalidate conclusions if statistics are skipped"
+    ],
+    "tryItExperiments": [
+      { "title": "Public dataset teardown", "duration": "2 hours", "description": "Download a public city/health CSV from data.gov.in or UCI, document 3 data quality flaws, and summarize 2 actionable findings." }
+    ],
+    "requiredSkills": [
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Joins, CTEs, window functions, cohort metrics" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Data cleaning and exploratory scripts with Pandas" },
+      { "skillName": "Statistics", "normalizedName": "statistics", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Distributions, confidence intervals, hypothesis testing" },
+      { "skillName": "Data Visualization", "normalizedName": "data visualization", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["SQL"], "evidenceExpectation": "Decision-oriented charts without misleading axes" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "desirable", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Clear written executive memos explaining limitations" }
+    ],
+    "resourceIds": ["res-postgres-docs", "res-kaggle-learn", "res-openintro-stats"],
+    "projectTemplateIds": ["proj-analytics-decision-memo"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-data-engineer",
+    "slug": "data-engineer",
+    "title": "Data Engineer",
+    "family": "Data & Analytics",
+    "domain": "Data & AI",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Builds reliable batch and streaming data pipelines, warehouse schemas, and automated data-quality checks.",
+    "dayToDay": [
+      "Ingest API/event/file sources into partitioned analytical tables",
+      "Write idempotent SQL/Python transformations with schema & null checks",
+      "Monitor pipeline SLA failures and warehouse compute costs"
+    ],
+    "educationPathways": [
+      "CS/IT/Data graduates or backend engineers transitioning into analytical storage systems"
+    ],
+    "tradeOffs": [
+      "Silent data corruption is worse than a loud crash; defensive validation is mandatory",
+      "Requires patience with upstream schema drift"
+    ],
+    "tryItExperiments": [
+      { "title": "Idempotent CSV-to-SQL loader", "duration": "2.5 hours", "description": "Write a Python script that ingests daily CSVs twice without creating duplicate rows and flags invalid types." }
+    ],
+    "requiredSkills": [
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "essential", "targetLevel": "advanced", "category": "technical", "prerequisites": [], "evidenceExpectation": "Analytical modeling, partitioning, incremental loads" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Typed ingestion scripts, schema validation, retries" },
+      { "skillName": "Data Modeling", "normalizedName": "data modeling", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["SQL"], "evidenceExpectation": "Star/dimensional models and lineage documentation" },
+      { "skillName": "Docker", "normalizedName": "docker", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Containerized reproducible pipeline jobs" },
+      { "skillName": "CI/CD", "normalizedName": "ci/cd", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Python"], "evidenceExpectation": "Automated schema and data-quality checks on PR" }
+    ],
+    "resourceIds": ["res-postgres-docs", "res-python-docs", "res-docker-docs", "res-github-actions"],
+    "projectTemplateIds": ["proj-data-quality-pipeline"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-ml-ai-eng",
+    "slug": "machine-learning-ai-engineer",
+    "title": "Machine Learning & Applied AI Engineer",
+    "family": "Artificial Intelligence",
+    "domain": "Data & AI",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Evaluates, trains, or integrates machine learning and LLM systems into reliable, schema-validated software products.",
+    "dayToDay": [
+      "Build reproducible data splits, baselines, and evaluation benchmarks before tuning models",
+      "Design structured LLM/ML inference pipelines with guardrails and latency budgets",
+      "Monitor drift, hallucinations, and calibration in production"
+    ],
+    "educationPathways": [
+      "CS/Math/Stats/ECE degrees or software engineers building rigorous evaluation-driven AI projects"
+    ],
+    "tradeOffs": [
+      "Real ML work is heavy on error analysis, data leakage prevention, and software engineering — not notebook demos",
+      "Evaluating LLM reliability requires disciplined test sets and strict output schemas"
+    ],
+    "tryItExperiments": [
+      { "title": "Build a 20-case golden evaluation set", "duration": "2 hours", "description": "Create a small labeled JSON benchmark for a classification or extraction task and compare a baseline heuristic against a model." }
+    ],
+    "requiredSkills": [
+      { "skillName": "Python", "normalizedName": "python", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Clean modular Python beyond notebooks" },
+      { "skillName": "Machine Learning", "normalizedName": "machine learning", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Python", "Statistics"], "evidenceExpectation": "Baseline vs model comparisons without train/test leakage" },
+      { "skillName": "Model Evaluation", "normalizedName": "model evaluation", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Machine Learning"], "evidenceExpectation": "Precision/recall, calibration, error slice analysis" },
+      { "skillName": "Statistics", "normalizedName": "statistics", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Probability, cross-validation, confidence bounds" },
+      { "skillName": "REST APIs", "normalizedName": "rest apis", "importance": "desirable", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Python"], "evidenceExpectation": "Serving validated inference behind schemas & timeouts" }
+    ],
+    "resourceIds": ["res-python-docs", "res-kaggle-learn", "res-scikit-learn", "res-openintro-stats", "res-fastapi-docs"],
+    "projectTemplateIds": ["proj-ml-leakage-free-eval"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-cyber-soc",
+    "slug": "cybersecurity-soc-analyst",
+    "title": "Cybersecurity Analyst (SOC / Blue Team)",
+    "family": "Cybersecurity",
+    "domain": "Cybersecurity & GRC",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Monitors security telemetry, triages suspicious authentication and network events, and investigates incidents to contain threats.",
+    "dayToDay": [
+      "Triage SIEM alerts across auth logs, endpoint telemetry, and DNS/HTTP traffic",
+      "Separate benign anomalies from true compromise indicators and write incident timelines",
+      "Recommend detection tuning rules and containment steps"
+    ],
+    "educationPathways": [
+      "IT/CS/Networking fundamentals + documented home-lab log analysis and incident write-ups"
+    ],
+    "tradeOffs": [
+      "Shift rotations and alert fatigue can be demanding in Tier-1 SOC settings",
+      "Requires strong written incident documentation under time pressure"
+    ],
+    "tryItExperiments": [
+      { "title": "Parse 200 lines of auth/web logs", "duration": "1.5 hours", "description": "Inspect sample SSH/Nginx logs to identify brute-force spikes, suspicious user agents, and write a 1-page triage note." }
+    ],
+    "requiredSkills": [
+      { "skillName": "Network Security", "normalizedName": "network security", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "TCP/IP, DNS, HTTP, TLS basics and packet/flow reading" },
+      { "skillName": "SIEM & Log Analysis", "normalizedName": "siem & log analysis", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Linux"], "evidenceExpectation": "Correlating auth, process, and network logs into timelines" },
+      { "skillName": "Incident Response", "normalizedName": "incident response", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": ["SIEM & Log Analysis"], "evidenceExpectation": "Triage, containment, eradication, post-incident review" },
+      { "skillName": "Linux", "normalizedName": "linux", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Process inspection, permissions, grep/awk log triage" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Automating IOC parsing and alert enrichment" }
+    ],
+    "resourceIds": ["res-cisa-cyber", "res-owasp-top10", "res-roadmap-sh", "res-python-docs"],
+    "projectTemplateIds": ["proj-soc-log-triage-lab"],
+    "source": "Curated PATHFINDER data (NICE / CISA role alignment)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-grc-specialist",
+    "slug": "cybersecurity-grc-specialist",
+    "title": "Governance, Risk & Compliance (GRC) Specialist",
+    "family": "Cybersecurity",
+    "domain": "Cybersecurity & GRC",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Bridges engineering and business risk by assessing security controls, maintaining risk registers, and aligning systems with frameworks like NIST CSF or ISO 27001.",
+    "dayToDay": [
+      "Map technical controls against NIST CSF, ISO 27001, or SOC 2 requirements",
+      "Assess third-party vendor security postures and maintain risk exception registers",
+      "Translate compliance gaps into actionable remediation tickets for engineers"
+    ],
+    "educationPathways": [
+      "Tech, Law, Business, or Audit graduates who pair clear analytical writing with practical systems literacy"
+    ],
+    "tradeOffs": [
+      "Checkbox-only compliance feels frustrating unless you understand how controls actually reduce risk",
+      "Heavy documentation and cross-team negotiation"
+    ],
+    "tryItExperiments": [
+      { "title": "Mini NIST CSF 2.0 gap audit", "duration": "2 hours", "description": "Pick a fictional student app, map 8 controls from NIST CSF Protect/Detect, and write a concise risk register." }
+    ],
+    "requiredSkills": [
+      { "skillName": "Risk Assessment", "normalizedName": "risk assessment", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Likelihood/impact scoring, risk registers, mitigation plans" },
+      { "skillName": "Security Controls", "normalizedName": "security controls", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Mapping IAM, encryption, logging, backup controls to threats" },
+      { "skillName": "Compliance", "normalizedName": "compliance", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": ["Risk Assessment"], "evidenceExpectation": "Gap mapping using NIST CSF 2.0 / ISO 27001 concepts" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "essential", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Clear policy memos and engineering remediation briefs" },
+      { "skillName": "Web Security", "normalizedName": "web security", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Understanding OWASP risks when reviewing engineering teams" }
+    ],
+    "resourceIds": ["res-nist-csf", "res-cisa-cyber", "res-owasp-top10"],
+    "projectTemplateIds": ["proj-grc-risk-register-nist"],
+    "source": "Curated PATHFINDER data (NIST CSF 2.0 alignment)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-cloud-devops",
+    "slug": "cloud-devops-engineer",
+    "title": "Cloud & DevOps / Platform Engineer",
+    "family": "Cloud & Infrastructure",
+    "domain": "Cloud & DevOps",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, dependencies, assessments & project templates).",
+    "summary": "Automates build pipelines, container deployments, infrastructure-as-code, and observability so engineering teams ship safely.",
+    "dayToDay": [
+      "Maintain CI/CD pipelines, container images, and secret injection workflows",
+      "Provision cloud networks, IAM least-privilege policies, and IaC modules",
+      "Debug deployment rollbacks, resource limits, and telemetry alerts"
+    ],
+    "educationPathways": [
+      "CS/IT or SysAdmin background with verifiable Linux, CI/CD, and containerized multi-service projects"
+    ],
+    "tradeOffs": [
+      "Misconfigured IAM or secrets can cause severe outages or security exposure",
+      "Debugging YAML and networking across cloud boundaries requires calm methodical habits"
+    ],
+    "tryItExperiments": [
+      { "title": "Containerize and CI-test a 2-tier app", "duration": "2.5 hours", "description": "Write a minimal Dockerfile and a GitHub Actions workflow that runs lint + unit tests on every push." }
+    ],
+    "requiredSkills": [
+      { "skillName": "Linux", "normalizedName": "linux", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Shell scripting, systemd, networking, permissions" },
+      { "skillName": "Docker", "normalizedName": "docker", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Linux"], "evidenceExpectation": "Slim multi-stage Dockerfiles, healthchecks, non-root users" },
+      { "skillName": "CI/CD", "normalizedName": "ci/cd", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Git"], "evidenceExpectation": "Automated build, test, secret scan, and deploy gates" },
+      { "skillName": "Cloud Infrastructure", "normalizedName": "cloud infrastructure", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Linux"], "evidenceExpectation": "VPC/DNS basics, IAM least privilege, serverless or VM deploy" },
+      { "skillName": "Kubernetes", "normalizedName": "kubernetes", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Docker"], "evidenceExpectation": "Pods, deployments, services, liveness probes" },
+      { "skillName": "Observability", "normalizedName": "observability", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Linux"], "evidenceExpectation": "Structured logs, metrics, latency & error-rate alerts" }
+    ],
+    "resourceIds": ["res-docker-docs", "res-github-actions", "res-k8s-basics", "res-roadmap-sh"],
+    "projectTemplateIds": ["proj-cicd-container-guardrails"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-sre",
+    "slug": "site-reliability-engineer",
+    "title": "Site Reliability Engineer (SRE)",
+    "family": "Cloud & Infrastructure",
+    "domain": "Cloud & DevOps",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Applies software engineering to production reliability: SLOs, observability, capacity planning, and blameless incident automation.",
+    "dayToDay": [
+      "Define Service Level Indicators/Objectives (SLIs/SLOs) and error budgets",
+      "Automate repetitive operational toil in Python/Go/TypeScript",
+      "Run incident postmortems focused on systemic safeguards"
+    ],
+    "educationPathways": ["Software or systems engineering tracks paired with production telemetry and failure-injection exercises"],
+    "tradeOffs": ["Balancing release velocity with reliability requires diplomatic negotiation with product teams"],
+    "tryItExperiments": [{ "title": "Write an SLO + alert burn-rate spec", "duration": "1.5 hours", "description": "Define latency & availability SLIs for a web API and write an example blameless postmortem template." }],
+    "requiredSkills": [
+      { "skillName": "Linux", "normalizedName": "linux", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Kernel/network diagnostics and resource profiling" },
+      { "skillName": "Observability", "normalizedName": "observability", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Linux"], "evidenceExpectation": "OpenTelemetry traces, SLIs, actionable alerting" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Automation scripts and health-probe tooling" },
+      { "skillName": "Docker", "normalizedName": "docker", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Linux"], "evidenceExpectation": "Container resource limits and graceful shutdown" },
+      { "skillName": "Incident Response", "normalizedName": "incident response", "importance": "desirable", "targetLevel": "intermediate", "category": "domain", "prerequisites": ["Observability"], "evidenceExpectation": "Runbooks, triage timelines, blameless RCA" }
+    ],
+    "resourceIds": ["res-docker-docs", "res-k8s-basics", "res-python-docs"],
+    "projectTemplateIds": ["proj-cicd-container-guardrails"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-embedded-fw",
+    "slug": "embedded-systems-firmware-engineer",
+    "title": "Embedded Systems & Firmware Engineer",
+    "family": "Hardware & Firmware",
+    "domain": "Embedded & Electronics",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy (verified skills, protocols, RTOS & project templates).",
+    "summary": "Writes deterministic low-level C/C++ firmware interfacing with microcontrollers, sensors, real-time OS tasks, and serial protocols.",
+    "dayToDay": [
+      "Implement drivers over I2C, SPI, UART, or CAN with strict memory/power budgets",
+      "Debug interrupts, race conditions, and timing issues with logic analyzers/oscilloscopes",
+      "Structure FreeRTOS tasks, queues, and watchdogs for hardware reliability"
+    ],
+    "educationPathways": [
+      "ECE/EEE/Instrumentation/CS degrees or maker portfolios with microcontroller & protocol-level projects"
+    ],
+    "tradeOffs": [
+      "Hardware debugging takes longer than pure software iteration; physical test setups matter",
+      "Memory safety bugs (buffer overflows, ISR contention) are unforgiving"
+    ],
+    "tryItExperiments": [
+      { "title": "Simulate a ring-buffer UART parser in C", "duration": "2 hours", "description": "Write and unit-test a fixed-memory C ring buffer with packet checksum verification on your laptop (no hardware required to start)." }
+    ],
+    "requiredSkills": [
+      { "skillName": "Embedded C", "normalizedName": "embedded c", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Bitwise registers, volatile, fixed-size buffers, zero dynamic leaks" },
+      { "skillName": "Microcontrollers", "normalizedName": "microcontrollers", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Embedded C"], "evidenceExpectation": "GPIO, timers, ADC, DMA, interrupt service routines" },
+      { "skillName": "Serial Protocols (I2C/SPI/UART)", "normalizedName": "serial protocols", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["Microcontrollers"], "evidenceExpectation": "Packet framing, clock/pull-up debugging, CRC verification" },
+      { "skillName": "RTOS", "normalizedName": "rtos", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Embedded C"], "evidenceExpectation": "FreeRTOS tasks, mutexes, queues, stack sizing" },
+      { "skillName": "Firmware Debugging", "normalizedName": "firmware debugging", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Embedded C"], "evidenceExpectation": "GDB/SWD stepping, logic analyzer capture interpretation" }
+    ],
+    "resourceIds": ["res-freertos-docs", "res-roadmap-sh"],
+    "projectTemplateIds": ["proj-embedded-sensor-protocol"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-iot-hw-sw",
+    "slug": "iot-electronics-engineer",
+    "title": "IoT / Electronics Hardware-Software Engineer",
+    "family": "Hardware & Firmware",
+    "domain": "Embedded & Electronics",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Connects physical sensors and edge devices reliably to cloud telemetry pipelines, balancing battery power, wireless protocols, and security.",
+    "dayToDay": [
+      "Design edge sensor acquisition + MQTT/HTTPS telemetry payloads",
+      "Optimize sleep duty cycles and over-the-air (OTA) update safety",
+      "Troubleshoot connectivity dropouts across field devices"
+    ],
+    "educationPathways": ["ECE/EEE/Mechatronics/CS with edge-to-cloud device telemetry prototypes"],
+    "tradeOffs": ["Debugging across physical wiring, wireless interference, and backend APIs simultaneously"],
+    "tryItExperiments": [{ "title": "Build a simulated MQTT sensor publisher & validator", "duration": "2 hours", "description": "Publish structured JSON telemetry locally and enforce schema + anomaly alerts." }],
+    "requiredSkills": [
+      { "skillName": "Embedded C", "normalizedName": "embedded c", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Sensor polling, sleep state machine" },
+      { "skillName": "Serial Protocols (I2C/SPI/UART)", "normalizedName": "serial protocols", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Reading sensor datasheets and framing payloads" },
+      { "skillName": "Network Security", "normalizedName": "network security", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "TLS basics and device credential hygiene" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Gateway telemetry ingestion and diagnostics" }
+    ],
+    "resourceIds": ["res-freertos-docs", "res-python-docs"],
+    "projectTemplateIds": ["proj-embedded-sensor-protocol"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-pm-tech",
+    "slug": "product-manager-technical",
+    "title": "Product Manager (Technical / SaaS)",
+    "family": "Product & Strategy",
+    "domain": "Product & Design",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Defines user problems, prioritizes roadmap bets using evidence and data, aligns engineering/design, and measures outcomes.",
+    "dayToDay": [
+      "Interview users, synthesize support/analytics evidence, and write crisp PRDs",
+      "Make explicit scope trade-offs with engineers and designers",
+      "Track activation, retention, and qualitative outcomes after launch"
+    ],
+    "educationPathways": ["Engineering, Design, Business, or Economics with shipped user-facing initiatives or product case teardowns"],
+    "tradeOffs": ["Accountable for product outcomes without direct authority over engineering execution", "Constant ambiguity and competing stakeholder priorities"],
+    "tryItExperiments": [{ "title": "1-page product teardown & hypothesis", "duration": "2 hours", "description": "Pick an educational/career app, identify one drop-off step, and write a testable improvement spec with success metrics." }],
+    "requiredSkills": [
+      { "skillName": "Product Thinking", "normalizedName": "product thinking", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Problem framing, prioritization rationale, clear PRDs" },
+      { "skillName": "UX Research", "normalizedName": "ux research", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Structured user interviews without leading questions" },
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Self-serve funnel & retention cohort queries" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "essential", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Concise tradeoff alignment docs" },
+      { "skillName": "A/B Testing", "normalizedName": "a/b testing", "importance": "desirable", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Defining hypotheses, guardrails, and sample caution" }
+    ],
+    "resourceIds": ["res-openintro-stats", "res-postgres-docs", "res-roadmap-sh"],
+    "projectTemplateIds": ["proj-analytics-decision-memo"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-ux-designer",
+    "slug": "ux-product-designer",
+    "title": "UX / Product Designer",
+    "family": "Product & Strategy",
+    "domain": "Product & Design",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Researches user needs, structures intuitive information architecture, designs accessible UI systems, and validates flows with usability tests.",
+    "dayToDay": [
+      "Map user journeys, edge states (empty/error/loading), and wireframes",
+      "Maintain consistent design tokens and accessible color/type hierarchies",
+      "Run moderated usability sessions and iterate with engineers"
+    ],
+    "educationPathways": ["Design, HCI, Psychology, or self-taught portfolio showcasing problem-to-iteration case studies (not just visual screens)"],
+    "tradeOffs": ["Good UX requires defending simplicity against feature bloat", "Visual polish alone fails if core workflow is confusing"],
+    "tryItExperiments": [{ "title": "5-task hallway usability test", "duration": "1.5 hours", "description": "Watch 2 people use an unfamiliar site without helping them; record every hesitation." }],
+    "requiredSkills": [
+      { "skillName": "UX Research", "normalizedName": "ux research", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Usability test synthesis and problem validation" },
+      { "skillName": "UI Systems", "normalizedName": "ui systems", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Component states, spacing tokens, responsive grids" },
+      { "skillName": "Accessibility", "normalizedName": "accessibility", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "WCAG AA contrast, non-color indicators, keyboard flows" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "desirable", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Defending design decisions with user evidence" }
+    ],
+    "resourceIds": ["res-wcag-w3c", "res-mdn-web"],
+    "projectTemplateIds": ["proj-accessible-design-system"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-mobile-dev",
+    "slug": "mobile-app-developer",
+    "title": "Mobile App Developer (Android / Cross-Platform)",
+    "family": "Software Engineering",
+    "domain": "Software & Systems",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Builds responsive, offline-resilient mobile applications handling device constraints, navigation stacks, and secure API integration.",
+    "dayToDay": [
+      "Build adaptive layouts across screen sizes and slow network states",
+      "Manage local persistence, auth tokens, and background sync safely",
+      "Profile battery, memory, and frame drops"
+    ],
+    "educationPathways": ["CS/IT or self-taught builders with published or testable mobile builds"],
+    "tradeOffs": ["OS permission changes and device fragmentation demand thorough physical/emulator testing"],
+    "tryItExperiments": [{ "title": "Audit offline behavior of a mobile web/PWA flow", "duration": "1 hour", "description": "Throttle network to Slow 3G/Offline in DevTools and document state breakage." }],
+    "requiredSkills": [
+      { "skillName": "TypeScript", "normalizedName": "typescript", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Typed state & navigation contracts" },
+      { "skillName": "React", "normalizedName": "react", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["TypeScript"], "evidenceExpectation": "Component lifecycle & offline-first state" },
+      { "skillName": "REST APIs", "normalizedName": "rest apis", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Retry, caching, and auth refresh flows" },
+      { "skillName": "Automated Testing", "normalizedName": "automated testing", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "UI smoke & unit tests" }
+    ],
+    "resourceIds": ["res-react-docs", "res-ts-handbook", "res-mdn-web"],
+    "projectTemplateIds": ["proj-fullstack-evidence-ledger"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-qa-automation",
+    "slug": "qa-test-automation-engineer",
+    "title": "QA & Test Automation Engineer",
+    "family": "Software Engineering",
+    "domain": "Software & Systems",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Designs systematic test strategies, builds reliable browser/API automation suites, and uncovers subtle edge-case regressions before release.",
+    "dayToDay": [
+      "Write deterministic Playwright/API regression suites wired into CI",
+      "Design edge-case matrices for auth, validation, concurrency, and accessibility",
+      "Triage flaky tests and reproduce user-reported defects"
+    ],
+    "educationPathways": ["Any technical/analytical degree; excellent entry ramp into software engineering"],
+    "tradeOffs": ["Brittle selectors create noisy test suites unless engineered cleanly", "Requires relentless curiosity for failure modes"],
+    "tryItExperiments": [{ "title": "Automate a 3-step E2E check in Playwright", "duration": "1.5 hours", "description": "Write an accessibility-locator Playwright test covering form validation and reload persistence." }],
+    "requiredSkills": [
+      { "skillName": "Automated Testing", "normalizedName": "automated testing", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Resilient E2E and API contract test suites" },
+      { "skillName": "QA Strategy", "normalizedName": "qa strategy", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Risk-based test plans and boundary cases" },
+      { "skillName": "TypeScript", "normalizedName": "typescript", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Typed test helpers and assertions" },
+      { "skillName": "CI/CD", "normalizedName": "ci/cd", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": ["Automated Testing"], "evidenceExpectation": "Running test gates on every pull request" }
+    ],
+    "resourceIds": ["res-playwright-docs", "res-github-actions", "res-ts-handbook"],
+    "projectTemplateIds": ["proj-cicd-container-guardrails"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-analytics-eng",
+    "slug": "database-analytics-engineer",
+    "title": "Database & Analytics Engineer",
+    "family": "Data & Analytics",
+    "domain": "Data & AI",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Transforms raw operational tables into documented, tested, well-modeled analytical datasets using software engineering rigor.",
+    "dayToDay": [
+      "Build modular SQL transformation layers with uniqueness & referential tests",
+      "Document metric definitions so product and finance teams compute numbers identically",
+      "Optimize slow warehouse queries"
+    ],
+    "educationPathways": ["Data Analysts moving toward engineering rigor, or CS/Stats graduates"],
+    "tradeOffs": ["Balancing stakeholder speed requests with clean governed metric definitions"],
+    "tryItExperiments": [{ "title": "Write SQL data-quality assertions", "duration": "1 hour", "description": "Write 5 SQL checks detecting nulls, orphan foreign keys, and impossible timestamps." }],
+    "requiredSkills": [
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "essential", "targetLevel": "advanced", "category": "technical", "prerequisites": [], "evidenceExpectation": "Window functions, CTEs, query plans" },
+      { "skillName": "Data Modeling", "normalizedName": "data modeling", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["SQL"], "evidenceExpectation": "Fact/dimension schemas & metric contracts" },
+      { "skillName": "Git", "normalizedName": "git", "importance": "essential", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Versioned SQL transformations & reviews" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Automated dataset validation scripts" }
+    ],
+    "resourceIds": ["res-postgres-docs", "res-kaggle-learn", "res-github-actions"],
+    "projectTemplateIds": ["proj-data-quality-pipeline"],
+    "source": "Curated PATHFINDER data (industry role taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-appsec-eng",
+    "slug": "application-security-engineer",
+    "title": "Application Security (AppSec) Engineer",
+    "family": "Cybersecurity",
+    "domain": "Cybersecurity & GRC",
+    "isTechRole": true,
+    "coverageDepth": "deep",
+    "coverageNote": "Deep PATHFINDER curated taxonomy.",
+    "summary": "Finds and prevents vulnerabilities in software architectures, APIs, auth flows, and CI/CD pipelines before code ships.",
+    "dayToDay": [
+      "Perform threat modeling on new features and review auth/SSRF/injection boundaries",
+      "Integrate secret scanning and dependency checks in CI/CD",
+      "Partner with engineers to ship practical secure-by-default patterns"
+    ],
+    "educationPathways": ["Software engineers pivoting to security, or CS/Security grads with code-level security labs"],
+    "tradeOffs": ["Saying 'no' without offering safe developer patterns erodes trust; practical engineering empathy is essential"],
+    "tryItExperiments": [{ "title": "Threat-model a URL-fetcher endpoint", "duration": "1.5 hours", "description": "List 5 SSRF/redirect/timeout abuse scenarios against a server-side URL preview feature and design mitigations." }],
+    "requiredSkills": [
+      { "skillName": "Web Security", "normalizedName": "web security", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": ["REST APIs"], "evidenceExpectation": "OWASP Top 10, SSRF, XSS, auth bypass mitigations" },
+      { "skillName": "Threat Modeling", "normalizedName": "threat modeling", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": ["Web Security"], "evidenceExpectation": "STRIDE / trust-boundary diagrams & mitigations" },
+      { "skillName": "Authentication", "normalizedName": "authentication", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "JWT/OAuth/session pitfalls and RLS enforcement" },
+      { "skillName": "CI/CD", "normalizedName": "ci/cd", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Automated secret scanning & SAST gates" }
+    ],
+    "resourceIds": ["res-owasp-top10", "res-nist-csf", "res-node-learn"],
+    "projectTemplateIds": ["proj-backend-rate-limited-gateway"],
+    "source": "Curated PATHFINDER data (OWASP / industry taxonomy)",
+    "lastVerified": "2026-11-29",
+    "confidence": "high"
+  },
+  {
+    "id": "role-finance-analyst",
+    "slug": "financial-business-analyst",
+    "title": "Financial & Business Analyst",
+    "family": "Commerce & Finance",
+    "domain": "Commerce & Finance",
+    "isTechRole": false,
+    "coverageDepth": "light",
+    "coverageNote": "Lighter PATHFINDER coverage (Commerce/Finance): honest foundational role map; paste a specific company JD in Target Lab for deeper tailoring.",
+    "summary": "Evaluates financial statements, unit economics, budgets, and variance drivers to guide capital allocation and operational decisions.",
+    "dayToDay": [
+      "Build monthly P&L variance models and cash-flow sensitivity tables",
+      "Audit revenue recognition or cost assumptions across teams",
+      "Write concise decision briefs explaining financial risks"
+    ],
+    "educationPathways": ["B.Com, BBA, Economics, CA/CFA tracks, or quantitative degrees"],
+    "tradeOffs": ["Month-end close periods carry tight deadlines", "Spreadsheets break silently without strict formula checks"],
+    "tryItExperiments": [{ "title": "Analyze 1 public annual report", "duration": "2 hours", "description": "Read a listed company's cash flow vs net profit statement and write 3 observations." }],
+    "requiredSkills": [
+      { "skillName": "Financial Statements", "normalizedName": "financial statements", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Connecting Income Statement, Balance Sheet, and Cash Flow" },
+      { "skillName": "Excel & Spreadsheets", "normalizedName": "excel & spreadsheets", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Clean dynamic models, lookup tables, error checks" },
+      { "skillName": "Financial Modeling", "normalizedName": "financial modeling", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": ["Financial Statements"], "evidenceExpectation": "Unit economics & scenario sensitivity table" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "desirable", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Executive variance summary" }
+    ],
+    "resourceIds": ["res-accounting-coach", "res-openintro-stats"],
+    "projectTemplateIds": ["proj-finance-unit-economics"],
+    "source": "Curated PATHFINDER data (light commerce coverage)",
+    "lastVerified": "2026-11-29",
+    "confidence": "medium"
+  },
+  {
+    "id": "role-ops-supply-chain",
+    "slug": "operations-supply-chain-associate",
+    "title": "Operations & Supply Chain Associate",
+    "family": "Business & Management",
+    "domain": "Business & Management",
+    "isTechRole": false,
+    "coverageDepth": "light",
+    "coverageNote": "Lighter PATHFINDER coverage (Business/Management): foundational role guide; use Target Lab with a target JD for company specifics.",
+    "summary": "Coordinates vendor workflows, inventory bottlenecks, SLAs, and process metrics to keep physical or service operations running smoothly.",
+    "dayToDay": [
+      "Track fulfillment lead times, defect rates, and bottleneck stages",
+      "Coordinate vendors, logistics schedules, and SOP improvements",
+      "Quantify root causes of delays using spreadsheet or SQL summaries"
+    ],
+    "educationPathways": ["BBA, B.Com, Industrial Engineering, or Operations programs with coordination internships"],
+    "tradeOffs": ["Real-time escalations when shipments or vendors slip", "High coordination load across stakeholders"],
+    "tryItExperiments": [{ "title": "Map a local process bottleneck", "duration": "1 hour", "description": "Time and map steps in any campus/community queue and propose 1 measurable delay reduction." }],
+    "requiredSkills": [
+      { "skillName": "Business KPIs", "normalizedName": "business kpis", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Cycle time, inventory turns, SLA breach tracking" },
+      { "skillName": "Excel & Spreadsheets", "normalizedName": "excel & spreadsheets", "importance": "essential", "targetLevel": "intermediate", "category": "technical", "prerequisites": [], "evidenceExpectation": "Pivot summaries and exception trackers" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "essential", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Vendor escalation and SOP documentation" }
+    ],
+    "resourceIds": ["res-accounting-coach", "res-openintro-stats"],
+    "projectTemplateIds": ["proj-ops-bottleneck-case"],
+    "source": "Curated PATHFINDER data (light business coverage)",
+    "lastVerified": "2026-11-29",
+    "confidence": "medium"
+  },
+  {
+    "id": "role-growth-marketing",
+    "slug": "digital-marketing-growth-strategist",
+    "title": "Digital Marketing & Growth Strategist",
+    "family": "Business & Management",
+    "domain": "Business & Management",
+    "isTechRole": false,
+    "coverageDepth": "light",
+    "coverageNote": "Lighter PATHFINDER coverage (Business/Commerce): foundational guide; combine with real campaign experiments.",
+    "summary": "Plans user acquisition experiments, measures conversion funnels, and crafts clear messaging backed by cohort metrics.",
+    "dayToDay": [
+      "Design landing-page or content experiments and track conversion drop-offs",
+      "Analyze acquisition channel CAC vs retention quality",
+      "Write clear user-centered copy grounded in customer interviews"
+    ],
+    "educationPathways": ["Any degree (Commerce, Arts, Management, Tech) with measurable small-scale campaign/content experiments"],
+    "tradeOffs": ["Vanity metrics (impressions/clicks) often mask weak retention", "Platform algorithms shift frequently"],
+    "tryItExperiments": [{ "title": "Rewrite a landing page hero + hypothesis", "duration": "1 hour", "description": "Audit a real product page for clarity and propose 2 testable messaging variants." }],
+    "requiredSkills": [
+      { "skillName": "A/B Testing", "normalizedName": "a/b testing", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Testable hypotheses without peeking early" },
+      { "skillName": "Business KPIs", "normalizedName": "business kpis", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Funnel conversion, retention, CAC awareness" },
+      { "skillName": "Stakeholder Communication", "normalizedName": "stakeholder communication", "importance": "essential", "targetLevel": "intermediate", "category": "non_technical", "prerequisites": [], "evidenceExpectation": "Clear audience-centered writing" }
+    ],
+    "resourceIds": ["res-openintro-stats"],
+    "projectTemplateIds": ["proj-ops-bottleneck-case"],
+    "source": "Curated PATHFINDER data (light business coverage)",
+    "lastVerified": "2026-11-29",
+    "confidence": "medium"
+  },
+  {
+    "id": "role-science-research",
+    "slug": "computational-science-research-associate",
+    "title": "Research Associate — Computational / Life Sciences",
+    "family": "Science & Research",
+    "domain": "Science & Research",
+    "isTechRole": false,
+    "coverageDepth": "light",
+    "coverageNote": "Lighter PATHFINDER coverage (Science): foundational scientific analysis skills; supplement with domain advisor input.",
+    "summary": "Designs reproducible data analyses, statistical tests, and literature-grounded experiments in biology, chemistry, environmental, or social science labs.",
+    "dayToDay": [
+      "Clean experimental measurements and document statistical assumptions",
+      "Write reproducible Python/R scripts and versioned lab notebooks",
+      "Prepare figures, methods sections, and uncertainty bounds"
+    ],
+    "educationPathways": ["B.Sc./M.Sc. in Life/Physical Sciences, Statistics, or Bioinformatics"],
+    "tradeOffs": ["Reproducibility and failed hypotheses take patience", "Grant/academic timelines move slower than industry product cycles"],
+    "tryItExperiments": [{ "title": "Reproduce 1 figure from an open dataset", "duration": "2.5 hours", "description": "Use WHO GHO or UCI data to test a clear hypothesis and explicitly list confounders." }],
+    "requiredSkills": [
+      { "skillName": "Research Methodology", "normalizedName": "research methodology", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Controls, confounders, falsifiable hypotheses" },
+      { "skillName": "Statistics", "normalizedName": "statistics", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Assumptions checking, non-parametric tests, effect sizes" },
+      { "skillName": "Python", "normalizedName": "python", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Reproducible analysis scripts" }
+    ],
+    "resourceIds": ["res-openintro-stats", "res-python-docs", "res-kaggle-learn"],
+    "projectTemplateIds": ["proj-science-reproducible-study"],
+    "source": "Curated PATHFINDER data (light science coverage)",
+    "lastVerified": "2026-11-29",
+    "confidence": "medium"
+  },
+  {
+    "id": "role-health-informatics",
+    "slug": "clinical-data-health-informatics-analyst",
+    "title": "Clinical Data & Health Informatics Analyst",
+    "family": "Healthcare Technology",
+    "domain": "Healthcare Technology",
+    "isTechRole": false,
+    "coverageDepth": "light",
+    "coverageNote": "Lighter PATHFINDER coverage (Healthcare-Tech): foundational informatics & compliance skills; validate local regulatory credentials.",
+    "summary": "Works at the intersection of healthcare and data systems to analyze clinical indicators, interoperability standards, and patient-safety quality metrics.",
+    "dayToDay": [
+      "Query structured clinical/public-health datasets while respecting privacy rules",
+      "Standardize health metrics across clinic/hospital reporting systems",
+      "Support clinical teams with clear quality-improvement reports"
+    ],
+    "educationPathways": ["Life Sciences, Public Health, Pharmacy/Allied Health, or CS paired with health data standards"],
+    "tradeOffs": ["Strict privacy/consent constraints mean slow careful access approvals", "Domain terminology takes time to master"],
+    "tryItExperiments": [{ "title": "Analyze WHO open health indicators", "duration": "2 hours", "description": "Explore regional maternal or immunization indicator completeness on WHO GHO and note reporting gaps." }],
+    "requiredSkills": [
+      { "skillName": "Health Informatics", "normalizedName": "health informatics", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Understanding clinical coding, EHR workflows, data privacy" },
+      { "skillName": "Statistics", "normalizedName": "statistics", "importance": "essential", "targetLevel": "intermediate", "category": "domain", "prerequisites": [], "evidenceExpectation": "Epidemiological / quality-metric interpretation" },
+      { "skillName": "SQL", "normalizedName": "sql", "importance": "desirable", "targetLevel": "beginner", "category": "technical", "prerequisites": [], "evidenceExpectation": "Cohort extraction & missing-data checks" },
+      { "skillName": "Healthcare Compliance", "normalizedName": "healthcare compliance", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "De-identification and audit-trail hygiene" }
+    ],
+    "resourceIds": ["res-who-dhis2", "res-openintro-stats", "res-postgres-docs"],
+    "projectTemplateIds": ["proj-healthtech-biosignal-monitor"],
+    "source": "Curated PATHFINDER data (light healthcare-tech coverage)",
+    "lastVerified": "2026-11-29",
+    "confidence": "medium"
+  },
+  {
+    "id": "role-medtech-qa",
+    "slug": "biomedical-device-qa-regulatory-associate",
+    "title": "Biomedical Device QA & Regulatory Associate",
+    "family": "Healthcare Technology",
+    "domain": "Healthcare Technology",
+    "isTechRole": false,
+    "coverageDepth": "light",
+    "coverageNote": "Lighter PATHFINDER coverage (Healthcare-Tech): introductory quality & human-factors concepts; consult official regulatory standards for certification roles.",
+    "summary": "Ensures medical devices and health software meet safety, usability, traceability, and regulatory documentation standards.",
+    "dayToDay": [
+      "Maintain requirement-to-test traceability matrices and hazard analyses",
+      "Verify software/hardware release checklists against safety documentation",
+      "Support usability and risk-management reviews"
+    ],
+    "educationPathways": ["Biomedical Engineering, Biotechnology, Electronics, or Quality Engineering"],
+    "tradeOffs": ["Documentation rigor is non-negotiable and slow-moving", "Patient safety accountability requires thoroughness over speed"],
+    "tryItExperiments": [{ "title": "Draft a hazard checklist for a pulse-oximeter app", "duration": "1.5 hours", "description": "Identify 5 failure modes (sensor drop, stale reading, alert fatigue) and mitigation checks." }],
+    "requiredSkills": [
+      { "skillName": "Medical Device QA", "normalizedName": "medical device qa", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Traceability matrices & verification protocols" },
+      { "skillName": "Risk Assessment", "normalizedName": "risk assessment", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Failure-mode severity and mitigation documentation" },
+      { "skillName": "Healthcare Compliance", "normalizedName": "healthcare compliance", "importance": "essential", "targetLevel": "beginner", "category": "domain", "prerequisites": [], "evidenceExpectation": "Understanding FDA/ISO safety quality principles" }
+    ],
+    "resourceIds": ["res-fda-medtech", "res-who-dhis2"],
+    "projectTemplateIds": ["proj-healthtech-biosignal-monitor"],
+    "source": "Curated PATHFINDER data (light healthcare-tech coverage)",
+    "lastVerified": "2026-11-29",
+    "confidence": "medium"
+  }
+]

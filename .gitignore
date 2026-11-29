@@ -1,0 +1,25 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+dist/
+dist-server/
+.vercel/
+
+# Environment variables (NEVER commit real keys)
+.env
+.env.local
+.env.*.local
+!.env.example
+
+# Local SQLite database & test artifacts
+.local-data/
+playwright-report/
+test-results/
+coverage/
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+*.log

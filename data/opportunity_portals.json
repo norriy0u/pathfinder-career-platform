@@ -1,0 +1,67 @@
+[
+  {
+    "id": "portal-ncs-india",
+    "title": "National Career Service (NCS) India — Verified Entry & Internship Portal",
+    "company": "Government of India (Ministry of Labour & Employment)",
+    "location": "India (Pan-India)",
+    "domain": "All Domains",
+    "eligibility": "Students, graduates, and career starters",
+    "skills": ["Resume readiness", "Domain fundamentals"],
+    "officialUrl": "https://www.ncs.gov.in/",
+    "sourceName": "Curated PATHFINDER official portal directory",
+    "searchQuerySuggestion": "site:ncs.gov.in internship OR trainee",
+    "strategyNote": "Verify employer registration and never pay application fees."
+  },
+  {
+    "id": "portal-aicte-internship",
+    "title": "AICTE National Internship Portal",
+    "company": "AICTE (India)",
+    "location": "India / Remote",
+    "domain": "Engineering, Data, Cybersecurity, Electronics",
+    "eligibility": "UG / Diploma / PG students in India",
+    "skills": ["Git", "SQL", "Python", "Embedded C", "Security Controls"],
+    "officialUrl": "https://internship.aicte-india.org/",
+    "sourceName": "Curated PATHFINDER official portal directory",
+    "searchQuerySuggestion": "\"AICTE internship\" (cybersecurity OR \"embedded\" OR \"data\")",
+    "strategyNote": "Filter by stipend and duration; cross-check organization website before applying."
+  },
+  {
+    "id": "portal-greenhouse-search",
+    "title": "Direct ATS Search — Early-Career & Internships (Greenhouse Boards)",
+    "company": "Multiple Verified Tech & SaaS Employers",
+    "location": "Global / Remote / Hybrid",
+    "domain": "Software, Data/AI, Security/GRC, Cloud, Product",
+    "eligibility": "0–2 years experience / Internships",
+    "skills": ["TypeScript", "Python", "SQL", "Risk Assessment"],
+    "officialUrl": "https://www.google.com/search?q=site%3Aboards.greenhouse.io+%28intern+OR+junior+OR+graduate%29",
+    "sourceName": "Curated PATHFINDER Search Strategy",
+    "searchQuerySuggestion": "site:boards.greenhouse.io (\"junior\" OR \"intern\" OR \"new grad\") (\"backend\" OR \"GRC\" OR \"analyst\")",
+    "strategyNote": "Ready-made search query targeting official company ATS boards directly rather than stale aggregators."
+  },
+  {
+    "id": "portal-lever-search",
+    "title": "Direct ATS Search — Early-Career & Internships (Lever Boards)",
+    "company": "Multiple Verified Employers",
+    "location": "Global / Remote / India",
+    "domain": "Software, Product, Design, Operations, Finance",
+    "eligibility": "Interns, New Grads, Career Starters",
+    "skills": ["Product Thinking", "UX Research", "SQL", "Financial Statements"],
+    "officialUrl": "https://www.google.com/search?q=site%3Ajobs.lever.co+%28intern+OR+associate+OR+analyst%29",
+    "sourceName": "Curated PATHFINDER Search Strategy",
+    "searchQuerySuggestion": "site:jobs.lever.co (\"intern\" OR \"associate\") (\"analyst\" OR \"security\" OR \"operations\")",
+    "strategyNote": "Paste the JD text from any matching listing straight into PATHFINDER Target Lab for a custom requirement check."
+  },
+  {
+    "id": "portal-gsoc-oss",
+    "title": "Google Summer of Code & Open-Source Mentorships",
+    "company": "Open Source Organizations",
+    "location": "Remote (Global)",
+    "domain": "Software, Embedded, Security, Science",
+    "eligibility": "Students & open-source newcomers (18+)",
+    "skills": ["Git", "Automated Testing", "TypeScript", "Python", "Embedded C"],
+    "officialUrl": "https://summerofcode.withgoogle.com/",
+    "sourceName": "Curated PATHFINDER official portal directory",
+    "searchQuerySuggestion": "site:summerofcode.withgoogle.com/programs organizations",
+    "strategyNote": "Start contributing small verified bugfixes 6–8 weeks before proposal windows."
+  }
+]

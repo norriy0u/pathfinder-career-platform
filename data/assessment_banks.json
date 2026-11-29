@@ -1,0 +1,368 @@
+[
+  {
+    "id": "item-sql-beg-1",
+    "roleSlug": "core",
+    "skillName": "SQL",
+    "difficulty": "beginner",
+    "itemType": "mcq",
+    "prompt": "Which SQL clause filters grouped aggregate results (such as COUNT(*) > 5) rather than individual rows before grouping?",
+    "options": ["WHERE", "HAVING", "ORDER BY", "DISTINCT"],
+    "correctOptionIndex": 1,
+    "explanation": "WHERE filters individual rows before GROUP BY executes; HAVING filters groups after aggregation.",
+    "source": "Curated PATHFINDER assessment bank (PostgreSQL docs)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-sql-int-1",
+    "roleSlug": "core",
+    "skillName": "SQL",
+    "difficulty": "intermediate",
+    "itemType": "practical_challenge",
+    "prompt": "Given tables `users(id, email)` and `orders(id, user_id, total_cents)`, you need ALL users including those with zero orders, showing `0` instead of `NULL` for their total spend. Which query pattern is correct?",
+    "contextSnippet": "SELECT u.id, ???(SUM(o.total_cents), 0) AS spend\nFROM users u\n??? orders o ON o.user_id = u.id\nGROUP BY u.id;",
+    "options": [
+      "INNER JOIN with IFNULL",
+      "LEFT JOIN with COALESCE(SUM(o.total_cents), 0)",
+      "RIGHT JOIN with NULLIF(SUM(o.total_cents), 0)",
+      "CROSS JOIN with COALESCE"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "LEFT JOIN preserves users without matching orders, and COALESCE converts the resulting NULL aggregate to 0.",
+    "source": "Curated PATHFINDER assessment bank (PostgreSQL docs)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-sql-adv-1",
+    "roleSlug": "core",
+    "skillName": "SQL",
+    "difficulty": "advanced",
+    "itemType": "scenario",
+    "prompt": "An analytical query filtering `WHERE DATE(created_at) = '2026-11-01'` performs a sequential scan despite a B-tree index on `created_at`. What is the cleanest fix?",
+    "options": [
+      "Convert `created_at` to a TEXT column",
+      "Rewrite as a sargable range predicate: `created_at >= '2026-11-01' AND created_at < '2026-11-02'`",
+      "Add `SELECT DISTINCT` to force an index scan",
+      "Replace `AND` with `OR` in the WHERE clause"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Wrapping an indexed column in a function like DATE(created_at) prevents standard B-tree index lookup unless an expression index exists. A half-open range keeps the predicate sargable.",
+    "source": "Curated PATHFINDER assessment bank (PostgreSQL docs)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-rest-beg-1",
+    "roleSlug": "core",
+    "skillName": "REST APIs",
+    "difficulty": "beginner",
+    "itemType": "mcq",
+    "prompt": "When a user submits a payload missing a required field (e.g., invalid email format), which HTTP status code best communicates a client validation error?",
+    "options": ["200 OK", "400 Bad Request (or 422 Unprocessable Content)", "404 Not Found", "500 Internal Server Error"],
+    "correctOptionIndex": 1,
+    "explanation": "4xx codes indicate client errors; 400 or 422 accurately signals schema/input validation failure without masking it as a 500 server fault.",
+    "source": "Curated PATHFINDER assessment bank (MDN HTTP)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-rest-int-1",
+    "roleSlug": "core",
+    "skillName": "REST APIs",
+    "difficulty": "intermediate",
+    "itemType": "scenario",
+    "prompt": "Your API calls an upstream LLM provider that occasionally returns HTTP 429 with `Retry-After: 12`. How should your backend endpoint respond?",
+    "options": [
+      "Loop synchronously 50 times without waiting until it succeeds",
+      "Expose the raw upstream API key in the error trace so the user can debug",
+      "Respect the backoff/circuit-breaker, fall back cleanly or return HTTP 429/503 with a clear retry-in message while preserving user data",
+      "Cache the 429 error response permanently"
+    ],
+    "correctOptionIndex": 2,
+    "explanation": "Returning a clean 429/503 with retry guidance or falling back deterministically prevents cascading upstream retries and protects user state.",
+    "source": "Curated PATHFINDER assessment bank",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-rest-adv-1",
+    "roleSlug": "core",
+    "skillName": "REST APIs",
+    "difficulty": "advanced",
+    "itemType": "practical_challenge",
+    "prompt": "Look at this Node URL-preview handler. Identify the biggest security vulnerability before shipping:",
+    "contextSnippet": "app.post('/preview', async (req, res) => {\n  const html = await fetch(req.body.url).then(r => r.text());\n  res.send(html.slice(0, 5000));\n});",
+    "options": [
+      "Missing HTML minification",
+      "Unrestricted SSRF (no scheme allow-list, no private/metadata IP blocking after DNS lookup, no redirect check, no timeout/size cap)",
+      "Using POST instead of GET",
+      "Slicing to 5,000 characters instead of 10,000"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Passing arbitrary user URLs to server-side fetch enables SSRF against localhost, internal networks, and cloud metadata IPs unless schemes, resolved IPs, redirects, timeouts, and byte limits are enforced.",
+    "source": "Curated PATHFINDER assessment bank (OWASP SSRF)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-ts-beg-1",
+    "roleSlug": "fullstack-software-engineer",
+    "skillName": "TypeScript",
+    "difficulty": "beginner",
+    "itemType": "mcq",
+    "prompt": "Why is `unknown` preferred over `any` when parsing untrusted JSON payloads from an external API?",
+    "options": [
+      "`unknown` compiles faster than `any` at runtime",
+      "`unknown` forces type narrowing or schema validation (e.g., Zod) before accessing properties",
+      "`unknown` automatically encrypts the JSON object",
+      "`any` does not work with interfaces"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "`any` disables type checking silently, whereas `unknown` requires explicit runtime validation/narrowing before safe property access.",
+    "source": "Curated PATHFINDER assessment bank (TypeScript Handbook)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-ts-int-1",
+    "roleSlug": "fullstack-software-engineer",
+    "skillName": "TypeScript",
+    "difficulty": "intermediate",
+    "itemType": "practical_challenge",
+    "prompt": "Which TypeScript discriminated union lets the compiler verify exhaustive handling across AI vs Rule-based provenance states?",
+    "contextSnippet": "type OutputMeta =\n  | { mode: 'ai'; model: string }\n  | { mode: 'fallback'; reason: string };",
+    "options": [
+      "Checking `if (meta.mode === 'ai')` narrows `meta` to access `meta.model` safely",
+      "Both branches can access `meta.model` directly without checking `mode`",
+      "Discriminated unions require `eval()` at runtime",
+      "TypeScript strips `mode` only if marked `private`"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "A common literal discriminant (`mode`) allows TypeScript control-flow narrowing to enforce safe access to branch-specific properties.",
+    "source": "Curated PATHFINDER assessment bank (TypeScript Handbook)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-react-int-1",
+    "roleSlug": "fullstack-software-engineer",
+    "skillName": "React",
+    "difficulty": "intermediate",
+    "itemType": "scenario",
+    "prompt": "A React search input triggers an async API call on every keystroke. If an earlier slow response arrives AFTER a newer fast response, stale results overwrite the UI. What fixes this?",
+    "options": [
+      "Wrap the component in `<React.StrictMode>` only",
+      "Pass an `AbortController` signal to `fetch` in the effect cleanup (or track a monotonic request ID) so stale responses are cancelled/ignored",
+      "Replace `useState` with `localStorage`",
+      "Disable typing while loading"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Aborting previous in-flight requests or discarding outdated request IDs eliminates async race conditions.",
+    "source": "Curated PATHFINDER assessment bank (react.dev)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-grc-beg-1",
+    "roleSlug": "cybersecurity-grc-specialist",
+    "skillName": "Risk Assessment",
+    "difficulty": "beginner",
+    "itemType": "scenario",
+    "prompt": "In a GRC risk register, what distinguishes an 'inherent risk' from a 'residual risk'?",
+    "options": [
+      "Inherent risk applies only to physical hardware; residual applies only to cloud",
+      "Inherent risk is the exposure before security controls are applied; residual risk is the remaining exposure after controls operate",
+      "Residual risk means the risk is completely eliminated to zero",
+      "They are identical terms used interchangeably in NIST CSF"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Controls reduce likelihood or impact from inherent risk down to residual risk, which leadership accepts, transfers, or further mitigates.",
+    "source": "Curated PATHFINDER assessment bank (NIST CSF 2.0)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-grc-int-1",
+    "roleSlug": "cybersecurity-grc-specialist",
+    "skillName": "Security Controls",
+    "difficulty": "intermediate",
+    "itemType": "practical_challenge",
+    "prompt": "Mini Risk-Rating Exercise: A SaaS backend stores user profile rows in Postgres, exposes a public read endpoint, and discovers Row-Level Security (RLS) was left disabled on one table (`gap_analyses`). Classify the immediate control failure and best mitigation.",
+    "options": [
+      "Low impact — UI hides other users' links so attackers cannot guess UUIDs",
+      "High/Critical access-control gap (broken object/tenant isolation); immediately enable RLS `auth.uid() = user_id` and add an automated cross-user isolation test",
+      "Documentation-only gap — update the privacy policy PDF",
+      "Availability gap — increase database RAM"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Missing RLS allows cross-tenant data exposure via direct API queries regardless of UI hiding. Enforcing database RLS plus regression tests fixes the root control.",
+    "source": "Curated PATHFINDER assessment bank (OWASP & NIST CSF)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-grc-adv-1",
+    "roleSlug": "cybersecurity-grc-specialist",
+    "skillName": "Compliance",
+    "difficulty": "advanced",
+    "itemType": "short_case",
+    "prompt": "Short GRC Case: An engineering team wants an exception to keep a shared API key in a public GitHub demo repo 'only for 48 hours for a hackathon judge'. Write a 2–3 sentence GRC assessment explaining why this should be rejected and what compensating workflow works safely.",
+    "rubricKeywords": ["secret", "revoke", "env", "server", "public", "compromise"],
+    "explanation": "Public repositories are scraped within seconds; shared keys cannot be safely rotated post-leak without downtime. The safe workflow keeps keys strictly in server environment variables and ships `.env.example` + an unauthenticated demo/fallback mode.",
+    "source": "Curated PATHFINDER assessment bank (NIST CSF Govern/Protect)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-soc-int-1",
+    "roleSlug": "cybersecurity-soc-analyst",
+    "skillName": "SIEM & Log Analysis",
+    "difficulty": "intermediate",
+    "itemType": "practical_challenge",
+    "prompt": "Log Triage Exercise: Inspect the auth log excerpt below. What pattern is happening and what is your first verification step?",
+    "contextSnippet": "07:12:01Z IP 203.0.113.44 POST /api/login 401 user=admin\n07:12:02Z IP 203.0.113.44 POST /api/login 401 user=ops\n07:12:03Z IP 203.0.113.44 POST /api/login 200 user=finance_intern",
+    "options": [
+      "Normal morning traffic — ignore because only 3 attempts occurred",
+      "Likely credential stuffing/password spraying across multiple accounts culminating in a 200 login; inspect session activity for `finance_intern`, check geo/UA anomalies, and invalidate active sessions if unauthorized",
+      "SQL injection on the database engine",
+      "DNS cache poisoning"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Sequential 401s across different usernames followed by a 200 success from the same source IP indicates password spraying/credential stuffing with potential compromise.",
+    "source": "Curated PATHFINDER assessment bank (CISA IR guides)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-emb-beg-1",
+    "roleSlug": "embedded-systems-firmware-engineer",
+    "skillName": "Embedded C",
+    "difficulty": "beginner",
+    "itemType": "mcq",
+    "prompt": "Why must a global flag shared between an Interrupt Service Routine (ISR) and the main loop be declared `volatile` in C?",
+    "options": [
+      "To store the variable in EEPROM instead of RAM",
+      "To prevent the compiler from caching the variable in a CPU register and optimizing away repeated reads",
+      "To make the variable thread-safe automatically without disabling interrupts",
+      "To double its integer bit width"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "`volatile` tells the compiler the value can change asynchronously outside normal program flow, forcing fresh memory reads (though multi-byte atomicity still requires critical sections).",
+    "source": "Curated PATHFINDER assessment bank",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-emb-int-1",
+    "roleSlug": "embedded-systems-firmware-engineer",
+    "skillName": "Serial Protocols (I2C/SPI/UART)",
+    "difficulty": "intermediate",
+    "itemType": "scenario",
+    "prompt": "An I2C temperature sensor stays stuck holding SDA low after a sudden microcontroller reset mid-read. What hardware/firmware reality explains this?",
+    "options": [
+      "I2C uses differential signaling that reverses polarity on reset",
+      "An I2C slave mid-byte may hold SDA low waiting for remaining SCL clock pulses; toggling up to 9 SCL pulses or power-cycling/resetting the bus recovers SDA",
+      "SPI chip-select pins pulled I2C high",
+      "The baud rate changed from 9600 to 115200"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "I2C bus lockup happens when a slave is interrupted mid-transmission holding SDA low; clocking 9 SCL pulses allows it to finish and release SDA before issuing STOP.",
+    "source": "Curated PATHFINDER assessment bank",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-data-beg-1",
+    "roleSlug": "data-analyst-bi",
+    "skillName": "Statistics",
+    "difficulty": "beginner",
+    "itemType": "scenario",
+    "prompt": "A startup reports average user session duration jumped from 4 mins to 18 mins, while median session duration stayed at 3.5 mins. What likely happened?",
+    "options": [
+      "Every user started engaging 4x longer",
+      "A small number of extreme outliers (e.g., tabs left open overnight) skewed the mean upward while the typical user remained unchanged",
+      "The median formula broke",
+      "Standard deviation became zero"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "The mean is highly sensitive to right-skewed outliers; comparing mean and median protects against misleading engagement headlines.",
+    "source": "Curated PATHFINDER assessment bank (OpenIntro Stats)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-ml-int-1",
+    "roleSlug": "machine-learning-ai-engineer",
+    "skillName": "Model Evaluation",
+    "difficulty": "intermediate",
+    "itemType": "scenario",
+    "prompt": "You standardize numerical features using `StandardScaler.fit_transform(X_all)` BEFORE running `train_test_split`, and achieve 96% validation accuracy. Why is this result untrustworthy?",
+    "options": [
+      "StandardScaler only works on text columns",
+      "Data leakage: test-set mean and variance leaked into training preprocessing; scalers must be fit strictly on training folds only",
+      "96% accuracy means the dataset is too big",
+      "Random seeds should never be fixed"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Fitting preprocessing statistics across the full dataset leaks test distribution information into training, inflating apparent metrics.",
+    "source": "Curated PATHFINDER assessment bank (scikit-learn guide)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-cloud-int-1",
+    "roleSlug": "cloud-devops-engineer",
+    "skillName": "Docker",
+    "difficulty": "intermediate",
+    "itemType": "practical_challenge",
+    "prompt": "A Node.js Docker image is 1.1 GB because it builds TypeScript and keeps devDependencies + build cache inside the final image. What best shrinks and hardens it?",
+    "options": [
+      "Run `chmod 777` on `/app`",
+      "Use a multi-stage Dockerfile (`builder` compiles TypeScript; final slim/alpine runtime copies only compiled `dist/` + production deps and runs as a non-root user)",
+      "Add `ENV NODE_ENV=development`",
+      "Run `npm install` at container startup"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Multi-stage builds discard compiler toolchains and dev dependencies from the final image, cutting size and attack surface.",
+    "source": "Curated PATHFINDER assessment bank (Docker docs)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-ux-int-1",
+    "roleSlug": "ux-product-designer",
+    "skillName": "Accessibility",
+    "difficulty": "intermediate",
+    "itemType": "scenario",
+    "prompt": "In a skill-gap matrix, 'Strong' vs 'Partial' vs 'Gap' are currently distinguished only by green, amber, and red colored dots. Why does this fail WCAG 2.2 AA?",
+    "options": [
+      "Red and green cannot be rendered on mobile screens",
+      "Information is conveyed by color alone (1.4.1 Use of Color); pairing color with distinct icons and explicit text labels ensures accessibility for color-vision deficiency and screen readers",
+      "Dots must be at least 100px wide",
+      "WCAG prohibits amber backgrounds"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "WCAG Success Criterion 1.4.1 requires never relying on color alone to convey meaning; icons + readable text labels solve this cleanly.",
+    "source": "Curated PATHFINDER assessment bank (W3C WCAG 2.2)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-fin-beg-1",
+    "roleSlug": "financial-business-analyst",
+    "skillName": "Financial Statements",
+    "difficulty": "beginner",
+    "itemType": "scenario",
+    "prompt": "A company reports strong Net Profit on its Income Statement, yet its Operating Cash Flow is deeply negative for three consecutive quarters. What should you inspect first?",
+    "options": [
+      "Verify whether credit sales (Accounts Receivable) or unsold Inventory are piling up faster than actual customer cash collections",
+      "Assume the Balance Sheet has a font error",
+      "Ignore cash flow because Net Profit is all that matters",
+      "Double the depreciation period"
+    ],
+    "correctOptionIndex": 0,
+    "explanation": "Accrual profit can look healthy while working capital (uncollected receivables or bloated inventory) drains real cash.",
+    "source": "Curated PATHFINDER assessment bank (light commerce)",
+    "lastVerified": "2026-11-29"
+  },
+  {
+    "id": "item-health-beg-1",
+    "roleSlug": "clinical-data-health-informatics-analyst",
+    "skillName": "Healthcare Compliance",
+    "difficulty": "beginner",
+    "itemType": "scenario",
+    "prompt": "You receive a hospital CSV to analyze clinic wait times, and notice patient names and phone numbers are still included alongside visit timestamps. What is the correct immediate step?",
+    "options": [
+      "Upload it directly to a public GitHub repo for version control",
+      "Pause analysis, store only in approved access-controlled environment, and request/verify de-identification before sharing or modeling",
+      "Replace names with initials and post screenshots in chat",
+      "Paste sample patient rows into a public third-party prompt"
+    ],
+    "correctOptionIndex": 1,
+    "explanation": "Direct identifiers in clinical data require strict privacy/de-identification safeguards before exploratory modeling or external sharing.",
+    "source": "Curated PATHFINDER assessment bank (light healthcare-tech)",
+    "lastVerified": "2026-11-29"
+  }
+]
