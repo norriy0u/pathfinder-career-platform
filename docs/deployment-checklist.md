@@ -12,14 +12,8 @@
 
 ---
 
-## (a) Create Public GitHub Repository & Push `[PENDING]`
-1. Sign in to GitHub and create a **public** repository (e.g., `pathfinder-career-platform`). *(Reminder: private repos are disqualified by hackathon rules.)*
-2. Verify `.env` is ignored (`git status` must NOT list `.env`) and run:
-   ```bash
-   node scripts/secret-scan.mjs --history
-   git remote add origin https://github.com/<your-username>/<your-repo>.git
-   git push -u origin main
-   ```
+## (a) Create Public GitHub Repository & Push `[DONE]`
+- Public repo pushed: `https://github.com/norriy0u/pathfinder-career-platform` (`main`, `.env` excluded).
 
 ## (b) Import Into Vercel Hobby `[PENDING]`
 1. Sign in at [vercel.com/new](https://vercel.com/new) (Hobby tier — strictly personal/non-commercial).
@@ -61,12 +55,8 @@ Trigger **Redeploy** after saving environment variables.
    - `https://<your-vercel-domain>.vercel.app/**`
    - `http://localhost:5173/**` *(for local development)*
 
-## (e) Add GitHub Actions Secrets for Supabase Keep-Alive `[PENDING]`
-1. Open your GitHub repository → **Settings → Secrets and variables → Actions**.
-2. Add two **Repository secrets**:
-   - `SUPABASE_URL`
-   - `SUPABASE_ANON_KEY`
-3. Open **Actions → Supabase Free-Tier Keep-Alive → Run workflow** once to confirm the 4-day scheduled ping passes (`HTTP 200`).
+## (e) Add GitHub Actions Secrets for Supabase Keep-Alive `[DONE]`
+- Repository secrets `SUPABASE_URL` and `SUPABASE_ANON_KEY` are configured in `norriy0u/pathfinder-career-platform` for [`.github/workflows/supabase-keepalive.yml`](../.github/workflows/supabase-keepalive.yml).
 
 ## (f) Post-Deploy End-to-End Verification `[PENDING]`
 Once deployed on `https://<your-vercel-domain>.vercel.app`:
