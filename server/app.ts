@@ -232,6 +232,13 @@ export async function handleApiRequest(req: AppHttpRequest): Promise<AppHttpResp
     }
 
     const repo = auth.isDemoAccount ? getLocalSqliteRepo() : getRepositoryForUser(auth.accessToken);
+    if (auth.isDemoAccount && !(await repo.getProfile(auth.userId))) {
+      const curated = getCuratedData();
+      const variant = auth.email.toLowerCase() === curated.samplePersonas.discoverPersona.email.toLowerCase()
+        ? 'discover'
+        : 'advance';
+      await provisionSamplePersona(variant, auth.userId);
+    }
     const profile = await repo.ensureProfile({
       userId: auth.userId,
       email: auth.email,

@@ -292,13 +292,14 @@ export class SqliteRepository implements StorageRepository {
   }
 
   async createLocalUser(params: {
+    userId?: string;
     email: string;
     passwordHash: string;
     fullName: string;
     journeyMode: 'discover' | 'advance';
     isDemoAccount?: boolean;
   }): Promise<UserProfile> {
-    const userId = crypto.randomUUID();
+    const userId = params.userId || crypto.randomUUID();
     const now = new Date().toISOString();
     const emailNorm = params.email.trim().toLowerCase();
 

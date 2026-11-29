@@ -3,7 +3,7 @@
 > **Career clarity, backed by evidence.**  
 > An evidence-first, multi-domain AI career development platform built for the UnsaidTalks Hackathon (*"AI-Powered Career Development Platform"*).
 
-- **Live Deployment URL:** *Pending manual Vercel + Supabase environment setup (see [Deployment Guide](#-deployment-setup))*
+- **Live Deployment URL:** [https://pathfinder-career-platform-lemon.vercel.app](https://pathfinder-career-platform-lemon.vercel.app) *(Vercel Hobby + Supabase Postgres/RLS + live Groq LPU inference)*
 - **Working Demo Recording (Google Drive):** `[Google Drive Demo Video Link — Pending Recording Upload]` *(see [`docs/demo-script.md`](docs/demo-script.md) for the complete 4–5 minute recording script and checklist)*
 - **License:** [MIT](LICENSE) *(confirm preferred open-source license before public submission)*
 

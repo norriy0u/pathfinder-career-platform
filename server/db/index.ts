@@ -121,7 +121,10 @@ export async function resolveAuthFromRequest(
  * Seeds or fetches a clearly labelled Sample Persona account so evaluators can
  * explore every feature end-to-end without signing up first.
  */
-export async function provisionSamplePersona(variant: 'advance' | 'discover'): Promise<{
+export async function provisionSamplePersona(
+  variant: 'advance' | 'discover',
+  fixedUserId?: string,
+): Promise<{
   token: string;
   userId: string;
   email: string;
@@ -141,6 +144,7 @@ export async function provisionSamplePersona(variant: 'advance' | 'discover'): P
   }
 
   const profile = await repo.createLocalUser({
+    userId: fixedUserId,
     email: persona.email,
     passwordHash: hashPassword(crypto.randomBytes(16).toString('hex')),
     fullName: persona.fullName,

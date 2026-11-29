@@ -1,5 +1,10 @@
-import fs from 'node:fs';
-import path from 'node:path';
+import rolesData from '../../data/roles.json' with { type: 'json' };
+import resourcesData from '../../data/resources.json' with { type: 'json' };
+import assessmentItemsData from '../../data/assessment_banks.json' with { type: 'json' };
+import projectTemplatesData from '../../data/project_templates.json' with { type: 'json' };
+import researchSourcesData from '../../data/research_sources.json' with { type: 'json' };
+import opportunityPortalsData from '../../data/opportunity_portals.json' with { type: 'json' };
+import samplePersonasData from '../../data/sample_persona.json' with { type: 'json' };
 import type { AssessmentItem, CuratedRole, FreeResource } from '../../shared/types.js';
 import type { CuratedPortalSeed } from '../domain/opportunityService.js';
 import type { RawProjectTemplate, ResearchSourceItem } from '../domain/gapEngine.js';
@@ -72,21 +77,16 @@ let cachedBundle: {
   samplePersonas: SamplePersonaBundle;
 } | null = null;
 
-function readJson<T>(relativePath: string): T {
-  const full = path.resolve(process.cwd(), relativePath);
-  return JSON.parse(fs.readFileSync(full, 'utf8')) as T;
-}
-
 export function getCuratedData() {
   if (!cachedBundle) {
     cachedBundle = {
-      roles: readJson<CuratedRole[]>('data/roles.json'),
-      resources: readJson<FreeResource[]>('data/resources.json'),
-      assessmentItems: readJson<AssessmentItem[]>('data/assessment_banks.json'),
-      projectTemplates: readJson<RawProjectTemplate[]>('data/project_templates.json'),
-      researchSources: readJson<ResearchSourceItem[]>('data/research_sources.json'),
-      opportunityPortals: readJson<CuratedPortalSeed[]>('data/opportunity_portals.json'),
-      samplePersonas: readJson<SamplePersonaBundle>('data/sample_persona.json'),
+      roles: rolesData as unknown as CuratedRole[],
+      resources: resourcesData as unknown as FreeResource[],
+      assessmentItems: assessmentItemsData as unknown as AssessmentItem[],
+      projectTemplates: projectTemplatesData as unknown as RawProjectTemplate[],
+      researchSources: researchSourcesData as unknown as ResearchSourceItem[],
+      opportunityPortals: opportunityPortalsData as unknown as CuratedPortalSeed[],
+      samplePersonas: samplePersonasData as unknown as SamplePersonaBundle,
     };
   }
   return cachedBundle;
