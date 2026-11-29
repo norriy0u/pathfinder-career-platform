@@ -33,7 +33,7 @@ export function getAIConfig(): AIConfig {
     apiKey,
     modelPrimary: process.env.GROQ_MODEL || 'openai/gpt-oss-120b',
     modelFast: process.env.GROQ_MODEL_FAST || 'openai/gpt-oss-20b',
-    modelFallback: process.env.GROQ_MODEL_FALLBACK || 'llama-3.3-70b-versatile',
+    modelFallback: process.env.GROQ_MODEL_FALLBACK || 'qwen/qwen3.8-27b',
     requestTimeoutMs: Number(process.env.AI_TIMEOUT_MS || 15000),
     maxTokensByTask: {
       jdExtract: 1400,

@@ -30,7 +30,7 @@
 Open **Vercel Project → Settings → Environment Variables** (select **Production** and **Preview**) and add every variable from `.env.example`:
 - **Storage & Supabase:**
   - `STORAGE_MODE=supabase`
-  - `SUPABASE_URL=<your-supabase-project-url>`
+  - `SUPABASE_URL=<your-supabase-project-url>` *(origin only, e.g. `https://<project-ref>.supabase.co` — no `/rest/v1/`)*
   - `SUPABASE_ANON_KEY=<your-supabase-anon-key>`
   - `SUPABASE_SERVICE_ROLE_KEY=<your-supabase-service-role-key>` *(server-only; never expose with `VITE_`)*
 - **Groq AI:**
@@ -38,7 +38,7 @@ Open **Vercel Project → Settings → Environment Variables** (select **Product
   - `GROQ_API_KEY=<your-groq-api-key>` *(server-only)*
   - `GROQ_MODEL=openai/gpt-oss-120b`
   - `GROQ_MODEL_FAST=openai/gpt-oss-20b`
-  - `GROQ_MODEL_FALLBACK=llama-3.3-70b-versatile`
+  - `GROQ_MODEL_FALLBACK=qwen/qwen3.8-27b`
   - `AI_ENABLED=true`
   - `AI_TIMEOUT_MS=15000`
 - **Quota & Feeds:**

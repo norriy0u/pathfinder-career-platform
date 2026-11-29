@@ -20,6 +20,7 @@ import type {
   UserProfile,
   UserSkill,
 } from '../../shared/types.js';
+import { normalizeSupabaseUrl } from '../config/env.js';
 import type { UsageSnapshot } from '../ai/rateLimit.js';
 import { normalizeSkillName } from '../domain/gapEngine.js';
 import type { ChatThreadBundle, StorageRepository, UserExportPayload } from './types.js';
@@ -42,7 +43,7 @@ export class SupabaseRepository implements StorageRepository {
     serviceRoleKey?: string;
     userAccessToken?: string;
   }) {
-    this.supabaseUrl = params.supabaseUrl;
+    this.supabaseUrl = normalizeSupabaseUrl(params.supabaseUrl);
     this.supabaseAnonKey = params.supabaseAnonKey;
     this.serviceKey = params.serviceRoleKey || '';
     this.userAccessToken = params.userAccessToken;
@@ -963,19 +964,26 @@ export class SupabaseRepository implements StorageRepository {
   }
 
   async getAIUsage(userId: string, dateStr: string): Promise<{ user: UsageSnapshot; globalRequests: number }> {
-    const { data: userRow } = await this.userClient()
+    const { data: userRow, error: userErr } = await this.userClient()
       .from('ai_usage')
       .select('request_count, token_count, last_request_at')
       .eq('user_id', userId)
       .eq('usage_date', dateStr)
       .maybeSingle();
 
+    if (userErr) {
+      throw new Error(`getAIUsage failed: ${userErr.message}`);
+    }
+
     let globalRequests = 0;
     if (this.serviceKey) {
-      const { data: allRows } = await this.serverClient()
+      const { data: allRows, error: allErr } = await this.serverClient()
         .from('ai_usage')
         .select('request_count')
         .eq('usage_date', dateStr);
+      if (allErr) {
+        throw new Error(`getAIUsage global query failed: ${allErr.message}`);
+      }
       globalRequests = (allRows || []).reduce((acc, r) => acc + Number(r.request_count || 0), 0);
     }
 

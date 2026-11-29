@@ -15,6 +15,17 @@ export interface ServerEnv {
   aiDailyUserTokenLimit: number;
 }
 
+export function normalizeSupabaseUrl(raw: string): string {
+  const trimmed = raw.trim();
+  if (!trimmed) return '';
+  try {
+    const parsed = new URL(trimmed);
+    return parsed.origin;
+  } catch {
+    return trimmed.replace(/\/+$/, '');
+  }
+}
+
 export function getServerEnv(): ServerEnv {
   const storageRaw = (process.env.STORAGE_MODE || 'auto').toLowerCase();
   const storageMode =
@@ -25,7 +36,7 @@ export function getServerEnv(): ServerEnv {
     port: Number(process.env.PORT || 3001),
     appOrigin: process.env.APP_ORIGIN || 'http://localhost:5173',
     storageMode,
-    supabaseUrl: (process.env.SUPABASE_URL || '').trim(),
+    supabaseUrl: normalizeSupabaseUrl(process.env.SUPABASE_URL || ''),
     supabaseAnonKey: (process.env.SUPABASE_ANON_KEY || '').trim(),
     supabaseServiceRoleKey: (process.env.SUPABASE_SERVICE_ROLE_KEY || '').trim(),
     sessionSecret:

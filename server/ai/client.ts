@@ -1,6 +1,13 @@
+import dns from 'node:dns';
 import { z } from 'zod';
 import { getAIConfig } from '../config/ai.js';
 import { containsProhibitedClaim, PROMPT_INJECTION_SYSTEM_GUARD } from './sanitize.js';
+
+try {
+  dns.setDefaultResultOrder('ipv4first');
+} catch {
+  // Ignore on runtimes without dns ordering support
+}
 
 export type AICallMode =
   | { kind: 'ai'; model: string; tokensUsed: number; fromCache?: boolean }
@@ -100,6 +107,27 @@ export async function callGroqStructured<T>(params: {
         },
       ];
 
+      const isReasoningOss = model.includes('gpt-oss');
+      const requestBody: Record<string, unknown> = {
+        model,
+        temperature: 0.2,
+        messages,
+        response_format: {
+          type: 'json_schema',
+          json_schema: {
+            name: params.schemaName,
+            strict: false,
+            schema: params.jsonSchema,
+          },
+        },
+      };
+      if (isReasoningOss) {
+        requestBody.max_completion_tokens = maxTokens + 600;
+        requestBody.reasoning_effort = 'low';
+      } else {
+        requestBody.max_tokens = maxTokens;
+      }
+
       try {
         const res = await fetchFn('https://api.groq.com/openai/v1/chat/completions', {
           method: 'POST',
@@ -108,20 +136,7 @@ export async function callGroqStructured<T>(params: {
             'Content-Type': 'application/json',
             Authorization: `Bearer ${cfg.apiKey}`,
           },
-          body: JSON.stringify({
-            model,
-            temperature: 0.2,
-            max_tokens: maxTokens,
-            messages,
-            response_format: {
-              type: 'json_schema',
-              json_schema: {
-                name: params.schemaName,
-                strict: false,
-                schema: params.jsonSchema,
-              },
-            },
-          }),
+          body: JSON.stringify(requestBody),
         });
         clearTimeout(timer);
 
@@ -137,19 +152,25 @@ export async function callGroqStructured<T>(params: {
           const errStatus = res.status;
           // Some models reject json_schema strict/parameter; retry once with json_object if 400
           if (errStatus === 400 && attempt === 0) {
+            const fallbackBody: Record<string, unknown> = {
+              model,
+              temperature: 0.2,
+              messages,
+              response_format: { type: 'json_object' },
+            };
+            if (isReasoningOss) {
+              fallbackBody.max_completion_tokens = maxTokens + 600;
+              fallbackBody.reasoning_effort = 'low';
+            } else {
+              fallbackBody.max_tokens = maxTokens;
+            }
             const fallbackRes = await fetchFn('https://api.groq.com/openai/v1/chat/completions', {
               method: 'POST',
               headers: {
                 'Content-Type': 'application/json',
                 Authorization: `Bearer ${cfg.apiKey}`,
               },
-              body: JSON.stringify({
-                model,
-                temperature: 0.2,
-                max_tokens: maxTokens,
-                messages,
-                response_format: { type: 'json_object' },
-              }),
+              body: JSON.stringify(fallbackBody),
             }).catch(() => null);
 
             if (fallbackRes && fallbackRes.ok) {

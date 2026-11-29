@@ -15,9 +15,13 @@
 |---|---|
 | ![PATHFINDER Landing](docs/screenshots/landing.png) | ![PATHFINDER Target Lab](docs/screenshots/target-lab.png) |
 
-| Discover (Sunrise Exploratory Path) | Adaptive Roadmap & Dashboard |
+| Discover (Sunrise Exploratory Path) | Adaptive Roadmap |
 |---|---|
 | ![PATHFINDER Discover](docs/screenshots/discover.png) | ![PATHFINDER Roadmap](docs/screenshots/roadmap.png) |
+
+| Dashboard & Evidence Coverage | |
+|---|---|
+| ![PATHFINDER Dashboard](docs/screenshots/dashboard.png) | *4 real progress tiles, Evidence Coverage Index, Skill Evidence Ledger, and contextual AI Coach* |
 
 ---
 
@@ -74,7 +78,7 @@ flowchart LR
 |---|---|---|
 | **Frontend** | React 19, TypeScript, Vite 6, Tailwind CSS v4, React Router v7, Lucide Icons, Framer Motion | Responsive Dusk Paper UI (`360px`–`1280px`) respecting `prefers-reduced-motion` |
 | **Backend & Validation** | TypeScript Node 24 handlers (`server/`), Vercel Serverless adapter (`api/[...path].ts`), Zod, Cheerio | Request/AI schema validation, SSRF-safe HTML parsing, deterministic domain engines |
-| **AI Provider & Models** | **Groq API** (`AI_PROVIDER=groq`): `openai/gpt-oss-120b` (primary synthesis, chat, project adaptation), `openai/gpt-oss-20b` (fast JD extraction, polish, interview critique), configurable fallback (`GROQ_MODEL_FALLBACK`) | Fast structured JSON (`json_schema`) inference with strict Zod validation + 1 retry |
+| **AI Provider & Models** | **Groq API** (`AI_PROVIDER=groq`): `openai/gpt-oss-120b` (primary synthesis, chat, project adaptation), `openai/gpt-oss-20b` (fast JD extraction, polish, interview critique), configurable fallback (`GROQ_MODEL_FALLBACK=qwen/qwen3.8-27b`) | Fast structured JSON (`json_schema`) inference with strict Zod validation + 1 retry |
 | **Database & Auth** | **Supabase Free Tier** (PostgreSQL + Auth + Row-Level Security) + built-in Node 24 `node:sqlite` local adapter | Production multi-tenant RLS (`auth.uid() = user_id`) & zero-secret local evaluation/CI |
 | **Hosting** | **Vercel Hobby** (free personal/non-commercial tier) | Static SPA + same-origin Node serverless `/api/*` functions |
 | **Bot Protection (Optional)** | **Cloudflare Turnstile** (free tier, optional via env) | Accessible WCAG 2.2 AAA bot protection on signup |
@@ -136,6 +140,7 @@ npm run dev
 npm run check       # ESLint + TypeScript check + Vitest unit tests + Secret scan
 npm run build       # Production client bundle + server typecheck
 npm run test:e2e    # Full Playwright E2E + Axe accessibility + 360px/768px/1280px responsive tests
+npm run smoke:live  # Live Supabase Postgres/Auth/RLS + live Groq JSON-schema + AI-off fallback suite (requires .env)
 ```
 
 ---
@@ -145,10 +150,10 @@ npm run test:e2e    # Full Playwright E2E + Axe accessibility + 360px/768px/1280
 1. Push this repository to a **public GitHub repository** (hackathon requirement).
 2. Import the repository into **Vercel** (Hobby plan, personal/non-commercial use).
 3. Add environment variables in **Vercel → Settings → Environment Variables**:
-   - `AI_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-120b`, `GROQ_MODEL_FAST=openai/gpt-oss-20b`, `GROQ_MODEL_FALLBACK=llama-3.3-70b-versatile`, `AI_ENABLED=true`
-   - `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - `STORAGE_MODE=supabase`, `SUPABASE_URL` *(root origin only, no `/rest/v1/`)*, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`
+   - `AI_PROVIDER=groq`, `GROQ_API_KEY`, `GROQ_MODEL=openai/gpt-oss-120b`, `GROQ_MODEL_FAST=openai/gpt-oss-20b`, `GROQ_MODEL_FALLBACK=qwen/qwen3.8-27b`, `AI_ENABLED=true`
    - `APP_ORIGIN=https://<your-app>.vercel.app`, `SESSION_SECRET=<random-32-char-hex>`
-4. Deploy (`vercel.json` routes `/api/*` to `api/[...path].ts` and SPA routes to `dist/index.html`).
+4. Deploy (`vercel.json` routes `/api/*` to `api/[...path].ts` and SPA routes to `dist/index.html`). Follow [`docs/deployment-checklist.md`](docs/deployment-checklist.md) for Supabase Auth URL config, GitHub Actions keep-alive secrets, and post-deploy checks.
 
 ---
 

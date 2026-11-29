@@ -12,8 +12,8 @@
 - **Verified Models & Limits (Free Plan, org-wide):**
   - `openai/gpt-oss-120b` (primary synthesis): 131,072 context window, ~500 tps; Free Plan baseline **30 RPM / 1,000 RPD / 8,000 TPM / 200,000 TPD** (check Console → Limits for live account-specific caps).
   - `openai/gpt-oss-20b` (fast extraction/classification/summaries): 131,072 context window, ~1,000 tps; Free Plan baseline **30 RPM / 1,000 RPD / 8,000 TPM / 200,000 TPD**.
-  - `llama-3.3-70b-versatile` / `llama-3.1-8b-instant`: Availability and exact quotas depend on current Groq Console Limits (configured via `GROQ_MODEL_FALLBACK` env var, never hard-coded outside `server/config/ai.ts`).
-- **Structured Outputs:** Supports `response_format: { type: "json_schema", json_schema: { ..., strict: true|false } }` on supported models (incl. `openai/gpt-oss-120b` and `openai/gpt-oss-20b`). Server enforces strict Zod validation regardless.
+  - `qwen/qwen3.8-27b` / fallback configurable via `GROQ_MODEL_FALLBACK` env var (never hard-coded outside `server/config/ai.ts`).
+- **Structured Outputs:** Supports `response_format: { type: "json_schema", json_schema: { ..., strict: false } }` on `openai/gpt-oss-120b` and `openai/gpt-oss-20b` (using `max_completion_tokens` and `reasoning_effort: "low"`), with `json_object` fallback retry. Server enforces strict Zod validation regardless.
 - **Key Restrictions & Risks:**
   - Strict 8,000 TPM ceiling means prompts must stay compact (~1,200–2,500 tokens) and `max_tokens` must be capped per feature.
   - Shared single developer key across all app users requires per-user daily limits, global daily caps, and SHA-256 response caching (`ai_cache`).
