@@ -1,0 +1,103 @@
+@import "tailwindcss";
+
+:root {
+  --dp-paper: #FAF7F2;
+  --dp-surface: #FFFFFF;
+  --dp-recessed: #F2ECE2;
+  --dp-border: #E5DCCD;
+  --dp-ink: #1A1D2E;
+  --dp-muted: #4E546C;
+  --dp-subtle: #666D86;
+
+  /* Discover (Sunrise) */
+  --dp-discover: #D95D39;
+  --dp-discover-hover: #C04A28;
+  --dp-discover-soft: #FFF1E8;
+  --dp-discover-amber: #E59838;
+
+  /* Advance (Indigo-to-Teal) */
+  --dp-advance: #1D4E68;
+  --dp-advance-teal: #0F766E;
+  --dp-advance-soft: #E9F5F4;
+  --dp-advance-indigo: #27326A;
+
+  /* Semantic Provenance & Evidence */
+  --dp-strong: #0F766E;
+  --dp-strong-bg: #E6F6F4;
+  --dp-jd: #1D4ED8;
+  --dp-jd-bg: #EBF2FE;
+  --dp-industry: #5B4B8A;
+  --dp-industry-bg: #F2EFFA;
+  --dp-ai: #B45309;
+  --dp-ai-bg: #FEF4E2;
+  --dp-gap: #B91C1C;
+  --dp-gap-bg: #FDECEC;
+  --dp-rule: #475569;
+  --dp-rule-bg: #F1F5F9;
+
+  --dp-font-display: 'Fraunces', Georgia, 'Times New Roman', serif;
+  --dp-font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --dp-font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --dp-shadow-card: 0 2px 6px rgba(26, 29, 46, 0.04), 0 12px 28px -8px rgba(26, 29, 46, 0.07);
+  --dp-shadow-clay: inset 0 1px 0 rgba(255, 255, 255, 0.85), 0 4px 10px rgba(26, 29, 46, 0.06), 0 16px 32px -12px rgba(26, 29, 46, 0.09);
+}
+
+html,
+body {
+  font-family: var(--dp-font-sans);
+  background-color: var(--dp-paper);
+  color: var(--dp-ink);
+  scroll-behavior: smooth;
+}
+
+.font-display {
+  font-family: var(--dp-font-display);
+}
+
+.font-mono-code {
+  font-family: var(--dp-font-mono);
+}
+
+.dp-card {
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: 20px;
+  box-shadow: var(--dp-shadow-card);
+}
+
+.dp-clay {
+  background: var(--dp-surface);
+  border: 1px solid var(--dp-border);
+  border-radius: 22px;
+  box-shadow: var(--dp-shadow-clay);
+}
+
+.dp-glass {
+  background: rgba(250, 247, 242, 0.82);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.dp-dusk-hero {
+  background: radial-gradient(circle at 12% 18%, rgba(232, 155, 60, 0.22), transparent 46%),
+    radial-gradient(circle at 86% 24%, rgba(15, 118, 110, 0.2), transparent 48%),
+    linear-gradient(135deg, #FFF7EE 0%, #F7EFE5 48%, #EAF2F5 100%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Accessible high-visibility focus rings */
+:focus-visible {
+  outline: 3px solid #1D4ED8;
+  outline-offset: 2px;
+}
