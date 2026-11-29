@@ -1,4 +1,4 @@
-import type { ReactNode } from 'react';
+import { useState, type ReactNode } from 'react';
 import { Info, Loader2 } from 'lucide-react';
 
 export function PillButton({
@@ -135,6 +135,7 @@ export function EvidenceCoverageMeter({
   coverageIndexPercent: number;
   formulaNote: string;
 }) {
+  const [showMethod, setShowMethod] = useState(false);
   const strongPct = totalRequirements ? Math.round((strongCount / totalRequirements) * 100) : 0;
   const partialPct = totalRequirements ? Math.round((partialCount / totalRequirements) * 100) : 0;
 
@@ -155,9 +156,11 @@ export function EvidenceCoverageMeter({
           </span>
           <button
             type="button"
+            onClick={() => setShowMethod((v) => !v)}
             title={formulaNote}
-            aria-label={`Evidence Coverage Index method: ${formulaNote}`}
-            className="text-[#4E546C] hover:text-[#1A1D2E] p-1 rounded-full"
+            aria-expanded={showMethod}
+            aria-label={`Toggle Evidence Coverage Index method: ${formulaNote}`}
+            className="text-[#4E546C] hover:text-[#1A1D2E] p-1 rounded-full cursor-pointer"
           >
             <Info className="h-4 w-4" />
           </button>
@@ -168,6 +171,11 @@ export function EvidenceCoverageMeter({
         <div className="bg-[#E59838] h-full transition-all duration-300" style={{ width: `${partialPct}%` }} />
       </div>
       <p className="text-[11px] text-[#666D86] mt-2">{formulaNote}</p>
+      {showMethod && (
+        <div className="mt-2 rounded-xl bg-white border border-[#E5DCCD] p-2.5 text-xs text-[#1A1D2E]">
+          <strong>Deterministic Evidence Method:</strong> Strong verified matches (`assessed`, `demonstrated`, `project_supported` at target level) carry `1.0` weight; partial or unverified (`self_reported`, `inferred`, lower-level) carry `0.45` weight; missing/unassessed carry `0`. Not a hiring odds score.
+        </div>
+      )}
     </div>
   );
 }

@@ -157,6 +157,8 @@ npm run test:e2e    # Full Playwright E2E + Axe accessibility + 360px/768px/1280
 - See [`docs/free-tier-notes.md`](docs/free-tier-notes.md) for verified limits, non-commercial clauses (Vercel Hobby is strictly non-commercial), and terms retrieved on **2026-11-29**.
 - **Supabase 7-day inactivity pause:** Free Supabase projects pause after 7 days without DB reads/writes. Configure `SUPABASE_URL` & `SUPABASE_ANON_KEY` in GitHub Secrets to activate [`.github/workflows/supabase-keepalive.yml`](.github/workflows/supabase-keepalive.yml) (pings every 4 days), or resume manually from the Supabase dashboard.
 - **Known Limitations:**
-  - LinkedIn, Workday, and login-walled job boards block automated server URL fetching; Target Lab instructs users to paste the JD text directly in those cases.
+  - **Dependency Advisory (`zod < 4.6.6`):** `npm audit` flags `GHSA-mrhx-c7xc-m3w5` on `zod` (`3.24.2`) for oversized collection memory exhaustion, alongside dev-only test runner advisories (`vitest`/`tinypool`). Mitigated on the server via a strict 256 KB HTTP body cap in `server/dev-server.ts` and explicit `.max()` array/string bounds on every Zod schema in `server/ai/schemas.ts`; upgrading to `zod@4.x` requires breaking schema-API migration and is tracked as a post-hackathon upgrade.
+  - LinkedIn, Workday, and login-walled job boards block automated server URL fetching; Target Lab detects unreadable/blocked pages and instructs users to paste the JD text directly.
   - Non-tech role tracks (Commerce, Business, Science, Healthcare-Tech) intentionally carry lighter curated depth than the 18 Technology roles.
   - Sample Persona accounts (`aarav.demo@pathfinder.local`, `meera.demo@pathfinder.local`) use seeded demo persistence clearly disclosed in the UI.
+  - **Deployment Status:** Live public Vercel + Supabase setup steps are documented in [`docs/deployment-checklist.md`](docs/deployment-checklist.md) and pending owner configuration.

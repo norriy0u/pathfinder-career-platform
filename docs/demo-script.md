@@ -31,18 +31,18 @@
 - **Say:** *"Short quizzes verify conceptual checkpoints — they never pretend to certify full competence. Each answer steps difficulty deterministically and updates your profile evidence."*
 
 ### 1:55 – 2:55 · HERO: Target Lab on a Real Pasted Job Description
-- **On screen:** Open **Target Lab**. Click **Load Sample JD** (or paste a real JD) + show URL fetch tab noting SSRF protection. Click **Analyze Target & Compare Evidence**.
-- **Say:** *"Here is PATHFINDER's central innovation: Target Lab. It treats job descriptions as untrusted data inside delimited boundaries, extracts structured responsibilities and requirements with exact JD source quotes, distinguishes essential vs desirable expectations, and compares every line against your real evidence — Strong, Partial/Unverified, Gap, or Unassessed — with provenance badges on every output."*
-- **Action:** Scroll to **Role-Targeted Project Recommendations**, pointing out separate provenance tags (role vs company relevance, explicitly stating no company endorsement) and beginner/intermediate/advanced variants.
+- **On screen:** Click **Target Lab** in the left sidebar (`HERO` badge). Click **Load Sample JD** (or paste a real JD under **Paste Job Description**), optionally note the **Fetch Posting URL (SSRF-safe)** tab, then click **Analyze Target & Compare Evidence**.
+- **Say:** *"Here is PATHFINDER's central innovation: Target Lab. It treats job descriptions as untrusted data inside delimited boundaries, extracts structured responsibilities and requirements with exact JD source quotes, distinguishes essential vs desirable expectations, and compares every line against your real evidence — Strong Match, Partial / Unverified, Skill Gap, or Unassessed — with provenance badges on every output."*
+- **Action:** Scroll through the **Requirement-vs-Evidence Matrix** and **Role-Targeted Project Recommendations**, pointing out separate provenance badges (role relevance vs company relevance, explicitly noting no company endorsement) and beginner/intermediate/advanced variants.
 
 ### 2:55 – 3:35 · Personalised Roadmap, Re-plan & Portfolio Upgrade
-- **On screen:** Click **Build Roadmap from Gaps** → show skipped already-demonstrated skills, free curated links, and *"Why this task"* explanations. Mark one task **Done**, change **Weekly Hours** from `10` to `5`, click **Re-plan Schedule**, and highlight the **Re-plan Diff** banner. Briefly show **Portfolio** upgrading a skill to `project_supported`.
+- **On screen:** Click **Build Roadmap from Gaps** → show skipped already-evidenced skills, free primary doc links, and *"Why this task"* explanations. Click the circle checkbox on a Week 1 task to mark it done, change **Weekly Hours Budget** from `10` to `5`, click **Re-plan Schedule**, and highlight the green **Re-plan Diff** banner. Briefly click **Portfolio** to show how saving a factual build upgrades skills to `project_supported`.
 - **Say:** *"Your roadmap fits strictly inside your weekly hour budget and skips skills you've already proven. When semester exams cut your hours in half, re-planning preserves completed work and explains the exact diff."*
 
 ### 3:35 – 4:10 · Context-Aware AI Coach & Real Dashboard
-- **On screen:** Open **AI Coach**, click **"What should I work on this week?"** → highlight it naming exact Week tasks and target role. Switch to **Dashboard** showing real counts, evidence coverage bar, and no fabricated stats.
-- **Say:** *"The AI coach reads only compact saved context — your target role, evidence gaps, and current-week roadmap tasks — and says 'I don't have that information' when data is missing."*
+- **On screen:** Click **AI Coach** in the sidebar, click the **"What should I work on this week?"** chip → highlight it reading your exact active roadmap and Week tasks. Switch to **Dashboard** showing the 4 real stat tiles, Evidence Coverage Index bar, and Skill Evidence Ledger.
+- **Say:** *"The AI coach reads only compact saved context — your target role, evidence gaps, and current-week roadmap tasks — and says 'I don't have that information yet' when data is missing."*
 
 ### 4:10 – 4:35 · Graceful Fallback (AI Off / Quota Protection)
-- **On screen:** Point to **Profile & Settings** (AI quota counter, JSON export, Delete Account) and demonstrate (or show verified screenshot/toggle of) `AI_ENABLED=false` running **Rule-based (no AI)** seamlessly without losing data.
+- **On screen:** Point to **Profile & Settings** (AI Quota & System Transparency card, **Export All Data (JSON)**, **Delete Account**) and demonstrate/show `AI_ENABLED=false` running **Rule-based Fallback Mode (AI off)** with `Rule-based (no AI)` provenance badges cleanly preserving all data.
 - **Say:** *"All AI outputs pass strict schema validation and per-user quota limits. If Groq hits a rate limit or `AI_ENABLED=false`, PATHFINDER switches cleanly to deterministic rule-based engines labelled `Rule-based (no AI)`. Thank you!"*

@@ -6,6 +6,8 @@ import { containsProhibitedClaim, sanitizeUntrustedText, wrapUntrustedBlock } fr
 import { handleApiRequest } from '../../server/app.js';
 import { resolveActiveStorageMode } from '../../server/config/env.js';
 import { SqliteRepository } from '../../server/db/sqliteRepository.js';
+import { fetchCachedOrLiveOpportunities } from '../../server/domain/opportunityService.js';
+import { getCuratedData } from '../../server/db/dataLoader.js';
 import { isRestrictedIP, safeFetchJobUrl, validateUrlSyntax } from '../../server/security/ssrf.js';
 import fs from 'node:fs';
 import os from 'node:os';
@@ -251,5 +253,75 @@ describe('Rate Limiter & Multi-Tenant Isolation (RLS Parity)', () => {
         aiDailyUserTokenLimit: 45000,
       }),
     ).toThrow(/STORAGE_MODE=supabase requires SUPABASE_URL and SUPABASE_ANON_KEY/);
+  });
+
+  it('respects 6h cache, attribution rules, and fails soft when Remotive/Arbeitnow fail', async () => {
+    const portals = getCuratedData().opportunityPortals;
+    let saved: unknown[] = [];
+
+    // 1. Live fetch failure -> soft fallback to verified curated portal links
+    const failedRes = await fetchCachedOrLiveOpportunities({
+      enableLive: true,
+      cachedRows: [],
+      saveOpportunities: (items) => {
+        saved = items;
+      },
+      curatedPortals: portals,
+      fetchImpl: async () => new Response('rate limited', { status: 429 }),
+    });
+    expect(failedRes.items.length).toBe(portals.length);
+    expect(failedRes.items.every((i) => i.isFallbackSearchStrategy)).toBe(true);
+    expect(failedRes.liveStatusNote).toMatch(/unreachable|portal/i);
+
+    // 2. Live fetch success -> includes Remotive + Arbeitnow attribution & respects 6h cache on repeat
+    let fetchCalls = 0;
+    const liveRes = await fetchCachedOrLiveOpportunities({
+      enableLive: true,
+      cachedRows: [],
+      saveOpportunities: (items) => {
+        saved = items;
+      },
+      curatedPortals: portals,
+      fetchImpl: async (url) => {
+        fetchCalls++;
+        if (String(url).includes('remotive.com')) {
+          return new Response(
+            JSON.stringify({
+              jobs: [
+                {
+                  id: 101,
+                  url: 'https://remotive.com/remote-jobs/software-dev/test-101',
+                  title: 'Junior Backend Engineer',
+                  company_name: 'Example Remote Co',
+                  category: 'Software Dev',
+                  tags: ['SQL', 'TypeScript'],
+                  job_type: 'full_time',
+                  publication_date: '2026-11-28',
+                },
+              ],
+            }),
+            { status: 200 },
+          );
+        }
+        return new Response(JSON.stringify({ data: [] }), { status: 200 });
+      },
+    });
+    expect(fetchCalls).toBe(2);
+    expect(saved.length).toBe(1);
+    const remotiveItem = liveRes.items.find((i) => i.id === 'remotive-101')!;
+    expect(remotiveItem.sourceUrl).toContain('remotive.com');
+    expect(remotiveItem.statusLabel).toBeUndefined(); // Never claims "open" unless source states so
+
+    // 3. Repeat call within 6h uses cached rows without hitting external APIs
+    const cachedRes = await fetchCachedOrLiveOpportunities({
+      enableLive: true,
+      cachedRows: saved as typeof liveRes.items,
+      saveOpportunities: () => {},
+      curatedPortals: portals,
+      fetchImpl: async () => {
+        throw new Error('Should not refetch within 6h TTL');
+      },
+    });
+    expect(cachedRes.items.some((i) => i.id === 'remotive-101')).toBe(true);
   });
 });

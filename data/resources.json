@@ -105,14 +105,14 @@
   },
   {
     "id": "res-kaggle-learn",
-    "title": "Kaggle Learn — Pandas, SQL, Intro to Machine Learning",
-    "url": "https://www.kaggle.com/learn",
-    "provider": "Kaggle",
+    "title": "Pandas Official Getting Started & Kaggle Data Science Tutorials",
+    "url": "https://pandas.pydata.org/docs/getting_started/intro_tutorials/index.html",
+    "provider": "Pandas / PyData",
     "cost": "Free",
     "format": "interactive",
     "skillTags": ["python", "pandas", "sql", "machine learning", "data visualization", "feature engineering"],
     "estimatedHours": 12,
-    "source": "Curated PATHFINDER data (kaggle.com)",
+    "source": "Curated PATHFINDER data (pandas.pydata.org)",
     "lastVerified": "2026-11-29",
     "confidence": "high"
   },

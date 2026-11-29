@@ -2,13 +2,14 @@ import { getServerEnv } from '../config/env.js';
 
 export function buildSecurityHeaders(requestOrigin?: string): Record<string, string> {
   const env = getServerEnv();
-  const allowedOrigins = new Set([
-    env.appOrigin,
-    'http://localhost:5173',
-    'http://127.0.0.1:4173',
-    'http://localhost:4173',
-    'http://127.0.0.1:5173',
-  ]);
+  const isProd = env.nodeEnv === 'production' && !env.appOrigin.includes('localhost') && !env.appOrigin.includes('127.0.0.1');
+  const allowedOrigins = new Set<string>([env.appOrigin]);
+  if (!isProd) {
+    allowedOrigins.add('http://localhost:5173');
+    allowedOrigins.add('http://127.0.0.1:4173');
+    allowedOrigins.add('http://localhost:4173');
+    allowedOrigins.add('http://127.0.0.1:5173');
+  }
 
   const corsOrigin =
     requestOrigin && allowedOrigins.has(requestOrigin) ? requestOrigin : env.appOrigin;

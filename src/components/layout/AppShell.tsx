@@ -126,7 +126,7 @@ export function AppShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               className={({ isActive }) =>
-                `flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+                `flex items-center justify-between rounded-xl px-3 py-2 text-sm font-medium ${
                   isActive
                     ? journey === 'discover'
                       ? 'bg-[#FFF1E8] text-[#B84320] font-semibold'

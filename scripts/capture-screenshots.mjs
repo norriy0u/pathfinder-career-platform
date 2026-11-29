@@ -32,28 +32,41 @@ async function waitReady() {
   throw new Error('Server timeout');
 }
 
+async function settleAndDismissToasts(page) {
+  await page.waitForLoadState('networkidle');
+  const dismiss = page.getByRole('button', { name: 'Dismiss notification' });
+  while ((await dismiss.count()) > 0) {
+    await dismiss.first().click().catch(() => null);
+    await page.waitForTimeout(100);
+  }
+  await page.waitForTimeout(300);
+}
+
 try {
   await waitReady();
   const browser = await chromium.launch();
   const page = await browser.newPage({ viewport: { width: 1280, height: 860 } });
 
   await page.goto('http://127.0.0.1:4174/');
-  await page.waitForLoadState('networkidle');
+  await settleAndDismissToasts(page);
   await page.screenshot({ path: path.join(outDir, 'landing.png') });
 
   await page.getByRole('button', { name: /Try Sample Persona/i }).click();
   await page.waitForURL(/\/target-lab/);
   await page.waitForSelector('text=Requirement-vs-Evidence Matrix');
+  await settleAndDismissToasts(page);
   await page.screenshot({ path: path.join(outDir, 'target-lab.png') });
 
   await page.getByRole('link', { name: 'Roadmap' }).click();
   await page.waitForURL(/\/roadmap/);
   await page.waitForSelector('text=Adaptive Roadmap');
+  await settleAndDismissToasts(page);
   await page.screenshot({ path: path.join(outDir, 'roadmap.png') });
 
   await page.getByRole('link', { name: 'Dashboard' }).click();
   await page.waitForURL(/\/dashboard/);
   await page.waitForSelector('text=Skill Evidence Ledger');
+  await settleAndDismissToasts(page);
   await page.screenshot({ path: path.join(outDir, 'dashboard.png') });
 
   await page.getByRole('button', { name: 'Sign out' }).click();
@@ -61,12 +74,14 @@ try {
   await page.getByRole('button', { name: /Explore Undecided Demo/i }).click();
   await page.waitForURL(/\/discover/);
   await page.waitForSelector('text=Grounded Role Candidates');
+  await settleAndDismissToasts(page);
   await page.screenshot({ path: path.join(outDir, 'discover.png') });
 
   await browser.close();
-  console.log('Captured 5 screenshots to docs/screenshots/');
+  console.log('Captured 5 settled screenshots to docs/screenshots/');
 } finally {
   if (server.pid) {
     spawn('taskkill', ['/pid', String(server.pid), '/T', '/F'], { shell: true });
   }
+  process.exit(0);
 }
