@@ -15,11 +15,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Execute lightweight read query against roles catalog
-        if: ${{ secrets.SUPABASE_URL != '' && secrets.SUPABASE_ANON_KEY != '' }}
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_ANON_KEY: ${{ secrets.SUPABASE_ANON_KEY }}
         run: |
+          if [ -z "$SUPABASE_URL" ] || [ -z "$SUPABASE_ANON_KEY" ]; then
+            echo "Supabase secrets not configured; skipping keep-alive ping."
+            exit 0
+          fi
           BASE_URL=$(echo "$SUPABASE_URL" | sed -E 's|(https?://[^/]+).*|\1|')
           curl --fail --silent --show-error \
             "${BASE_URL}/rest/v1/roles?select=id&limit=1" \
