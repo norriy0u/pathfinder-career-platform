@@ -523,7 +523,7 @@ export class SupabaseRepository implements StorageRepository {
   }
 
   async saveJDAnalysis(userId: string, contentHash: string, analysis: JDAnalysis): Promise<JDAnalysis> {
-    await this.userClient().from('jd_analyses').insert({
+    const { error } = await this.userClient().from('jd_analyses').insert({
       id: analysis.id,
       user_id: userId,
       target_goal_id: analysis.targetGoalId,
@@ -531,20 +531,22 @@ export class SupabaseRepository implements StorageRepository {
       payload: analysis,
       created_at: analysis.analyzedAt,
     });
+    if (error) throw new Error(`saveJDAnalysis failed: ${error.message}`);
     return analysis;
   }
 
   async listJDAnalyses(userId: string): Promise<JDAnalysis[]> {
-    const { data } = await this.userClient()
+    const { data, error } = await this.userClient()
       .from('jd_analyses')
       .select('payload')
       .eq('user_id', userId)
       .order('created_at', { ascending: false });
+    if (error) throw new Error(`listJDAnalyses failed: ${error.message}`);
     return (data || []).map((r) => r.payload as JDAnalysis);
   }
 
   async saveGapAnalysis(userId: string, gap: GapAnalysis): Promise<GapAnalysis> {
-    await this.userClient().from('gap_analyses').insert({
+    const { error } = await this.userClient().from('gap_analyses').insert({
       id: gap.id,
       user_id: userId,
       target_goal_id: gap.targetGoalId,
@@ -552,15 +554,17 @@ export class SupabaseRepository implements StorageRepository {
       payload: gap,
       created_at: gap.createdAt,
     });
+    if (error) throw new Error(`saveGapAnalysis failed: ${error.message}`);
     return gap;
   }
 
   async listGapAnalyses(userId: string): Promise<GapAnalysis[]> {
-    const { data } = await this.userClient()
+    const { data, error } = await this.userClient()
       .from('gap_analyses')
       .select('payload')
       .eq('user_id', userId)
       .order('created_at', { ascending: false });
+    if (error) throw new Error(`listGapAnalyses failed: ${error.message}`);
     return (data || []).map((r) => r.payload as GapAnalysis);
   }
 
@@ -569,9 +573,14 @@ export class SupabaseRepository implements StorageRepository {
     targetGoalId: string,
     items: ProjectRecommendation[],
   ): Promise<ProjectRecommendation[]> {
-    await this.userClient().from('project_recommendations').delete().eq('user_id', userId).eq('target_goal_id', targetGoalId);
+    const { error: delErr } = await this.userClient()
+      .from('project_recommendations')
+      .delete()
+      .eq('user_id', userId)
+      .eq('target_goal_id', targetGoalId);
+    if (delErr) throw new Error(`saveProjectRecommendations delete failed: ${delErr.message}`);
     if (items.length > 0) {
-      await this.userClient().from('project_recommendations').insert(
+      const { error } = await this.userClient().from('project_recommendations').insert(
         items.map((item) => ({
           id: item.id,
           user_id: userId,
@@ -579,6 +588,7 @@ export class SupabaseRepository implements StorageRepository {
           payload: item,
         })),
       );
+      if (error) throw new Error(`saveProjectRecommendations insert failed: ${error.message}`);
     }
     return items;
   }
@@ -593,7 +603,7 @@ export class SupabaseRepository implements StorageRepository {
   }
 
   async saveAssessmentAttempt(userId: string, attempt: AssessmentAttempt): Promise<AssessmentAttempt> {
-    await this.userClient().from('assessment_attempts').insert({
+    const { error } = await this.userClient().from('assessment_attempts').insert({
       id: attempt.id,
       user_id: userId,
       role_id: attempt.roleId,
@@ -601,6 +611,7 @@ export class SupabaseRepository implements StorageRepository {
       payload: attempt,
       completed_at: attempt.completedAt,
     });
+    if (error) throw new Error(`saveAssessmentAttempt failed: ${error.message}`);
     return attempt;
   }
 
@@ -615,7 +626,7 @@ export class SupabaseRepository implements StorageRepository {
 
   async saveRoadmap(userId: string, roadmap: RoadmapPlan): Promise<RoadmapPlan> {
     const client = this.userClient();
-    await client.from('roadmaps').upsert({
+    const { error: mapErr } = await client.from('roadmaps').upsert({
       id: roadmap.id,
       user_id: userId,
       target_goal_id: roadmap.targetGoalId,
@@ -628,10 +639,17 @@ export class SupabaseRepository implements StorageRepository {
       provenance: roadmap.provenance,
       updated_at: roadmap.updatedAt,
     });
+    if (mapErr) throw new Error(`saveRoadmap failed: ${mapErr.message}`);
 
-    await client.from('roadmap_stages').delete().eq('roadmap_id', roadmap.id).eq('user_id', userId);
+    const { error: delErr } = await client
+      .from('roadmap_stages')
+      .delete()
+      .eq('roadmap_id', roadmap.id)
+      .eq('user_id', userId);
+    if (delErr) throw new Error(`saveRoadmap stage cleanup failed: ${delErr.message}`);
+
     for (const stage of roadmap.stages) {
-      await client.from('roadmap_stages').insert({
+      const { error: stErr } = await client.from('roadmap_stages').insert({
         id: stage.id,
         roadmap_id: roadmap.id,
         user_id: userId,
@@ -639,8 +657,9 @@ export class SupabaseRepository implements StorageRepository {
         milestone: stage.milestone,
         order_index: stage.orderIndex,
       });
+      if (stErr) throw new Error(`saveRoadmap stage insert failed: ${stErr.message}`);
       if (stage.tasks.length > 0) {
-        await client.from('roadmap_tasks').insert(
+        const { error: tErr } = await client.from('roadmap_tasks').insert(
           stage.tasks.map((t) => ({
             id: t.id,
             roadmap_id: roadmap.id,
@@ -651,6 +670,7 @@ export class SupabaseRepository implements StorageRepository {
             week_number: t.weekNumber,
           })),
         );
+        if (tErr) throw new Error(`saveRoadmap tasks insert failed: ${tErr.message}`);
       }
     }
     return roadmap;
@@ -971,7 +991,7 @@ export class SupabaseRepository implements StorageRepository {
 
   async incrementAIUsage(userId: string, dateStr: string, tokensUsed: number): Promise<void> {
     const cur = await this.getAIUsage(userId, dateStr);
-    await this.userClient().from('ai_usage').upsert(
+    const { error } = await this.userClient().from('ai_usage').upsert(
       {
         user_id: userId,
         usage_date: dateStr,
@@ -981,28 +1001,31 @@ export class SupabaseRepository implements StorageRepository {
       },
       { onConflict: 'user_id,usage_date' },
     );
+    if (error) throw new Error(`incrementAIUsage failed: ${error.message}`);
   }
 
   async getAICache<T>(cacheKey: string): Promise<T | null> {
     if (!this.serviceKey) return null;
-    const { data } = await this.serverClient()
+    const { data, error } = await this.serverClient()
       .from('ai_cache')
       .select('payload')
       .eq('cache_key', cacheKey)
       .gt('expires_at', new Date().toISOString())
       .maybeSingle();
+    if (error) return null;
     return data ? (data.payload as T) : null;
   }
 
   async setAICache(cacheKey: string, taskType: string, model: string, payload: unknown): Promise<void> {
     if (!this.serviceKey) return;
     const expires = new Date(Date.now() + 14 * 24 * 60 * 60 * 1000).toISOString();
-    await this.serverClient().from('ai_cache').upsert({
+    const { error } = await this.serverClient().from('ai_cache').upsert({
       cache_key: cacheKey,
       task_type: taskType,
       model,
       payload,
       expires_at: expires,
     });
+    if (error) throw new Error(`setAICache failed: ${error.message}`);
   }
 }

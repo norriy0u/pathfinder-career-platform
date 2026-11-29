@@ -4,8 +4,12 @@ import { callGroqStructured } from '../../server/ai/client.js';
 import { checkAndReserveRateLimit, clearRateLimitBucketsForTests } from '../../server/ai/rateLimit.js';
 import { containsProhibitedClaim, sanitizeUntrustedText, wrapUntrustedBlock } from '../../server/ai/sanitize.js';
 import { handleApiRequest } from '../../server/app.js';
+import { resolveActiveStorageMode } from '../../server/config/env.js';
 import { SqliteRepository } from '../../server/db/sqliteRepository.js';
 import { isRestrictedIP, safeFetchJobUrl, validateUrlSyntax } from '../../server/security/ssrf.js';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
 
 describe('SSRF Protection Guard', () => {
   it('blocks private IPs, cloud metadata, local hostnames, credentials, and disallowed schemes', async () => {
@@ -198,5 +202,54 @@ describe('Rate Limiter & Multi-Tenant Isolation (RLS Parity)', () => {
       body: undefined,
     });
     expect(unauth.status).toBe(401);
+  });
+
+  it('persists AI daily and RPM quota counters in DB across separate repository instances', async () => {
+    const dbFile = path.join(os.tmpdir(), `pf-quota-test-${Date.now()}.sqlite`);
+    const repo1 = new SqliteRepository(dbFile);
+    const user = await repo1.createLocalUser({
+      email: 'quota@test.local',
+      passwordHash: 'h',
+      fullName: 'Quota User',
+      journeyMode: 'advance',
+    });
+    const today = new Date().toISOString().slice(0, 10);
+    await repo1.incrementAIUsage(user.id, today, 1200);
+    await repo1.setAICache(`rl:rpm:${user.id}`, 'rate_limit_rpm', 'system', { timestamps: [Date.now()] });
+
+    // Simulate a brand-new serverless instance opening the same DB
+    const repo2 = new SqliteRepository(dbFile);
+    const usage = await repo2.getAIUsage(user.id, today);
+    const rpm = await repo2.getAICache<{ timestamps: number[] }>(`rl:rpm:${user.id}`);
+    expect(usage.user.requestsToday).toBe(1);
+    expect(usage.user.tokensToday).toBe(1200);
+    expect(rpm?.timestamps).toHaveLength(1);
+
+    try {
+      fs.unlinkSync(dbFile);
+    } catch {
+      // ignore on Windows open handle
+    }
+  });
+
+  it('rejects STORAGE_MODE=supabase when Supabase credentials are missing', () => {
+    expect(() =>
+      resolveActiveStorageMode({
+        nodeEnv: 'production',
+        port: 3001,
+        appOrigin: 'https://example.vercel.app',
+        storageMode: 'supabase',
+        supabaseUrl: '',
+        supabaseAnonKey: '',
+        supabaseServiceRoleKey: '',
+        sessionSecret: 'secret',
+        turnstileSecretKey: '',
+        enableLiveOpportunities: true,
+        aiDailyUserLimit: 30,
+        aiDailyGlobalLimit: 700,
+        aiRpmUserLimit: 6,
+        aiDailyUserTokenLimit: 45000,
+      }),
+    ).toThrow(/STORAGE_MODE=supabase requires SUPABASE_URL and SUPABASE_ANON_KEY/);
   });
 });

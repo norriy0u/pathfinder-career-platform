@@ -41,6 +41,12 @@ export function getServerEnv(): ServerEnv {
 
 export function resolveActiveStorageMode(env = getServerEnv()): 'supabase' | 'local_sqlite' {
   if (env.storageMode === 'local') return 'local_sqlite';
+  if (env.storageMode === 'supabase') {
+    if (!env.supabaseUrl || !env.supabaseAnonKey) {
+      throw new Error('STORAGE_MODE=supabase requires SUPABASE_URL and SUPABASE_ANON_KEY to be set.');
+    }
+    return 'supabase';
+  }
   if (env.supabaseUrl && env.supabaseAnonKey) return 'supabase';
   return 'local_sqlite';
 }

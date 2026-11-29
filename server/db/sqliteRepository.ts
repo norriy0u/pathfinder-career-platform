@@ -1,5 +1,6 @@
 import crypto from 'node:crypto';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { DatabaseSync } from 'node:sqlite';
 import type {
@@ -35,11 +36,24 @@ export class SqliteRepository implements StorageRepository {
   readonly mode = 'local_sqlite' as const;
   private db: DatabaseSync;
 
-  constructor(dbPath = path.resolve(process.cwd(), '.local-data/pathfinder.sqlite')) {
-    if (dbPath !== ':memory:') {
-      fs.mkdirSync(path.dirname(dbPath), { recursive: true });
+  constructor(dbPath?: string) {
+    let resolvedPath = dbPath;
+    if (!resolvedPath) {
+      const defaultPath = path.resolve(process.cwd(), '.local-data/pathfinder.sqlite');
+      if (process.env.VERCEL === '1') {
+        resolvedPath = path.join(os.tmpdir(), 'pathfinder.sqlite');
+      } else {
+        try {
+          fs.mkdirSync(path.dirname(defaultPath), { recursive: true });
+          resolvedPath = defaultPath;
+        } catch {
+          resolvedPath = path.join(os.tmpdir(), 'pathfinder.sqlite');
+        }
+      }
+    } else if (resolvedPath !== ':memory:') {
+      fs.mkdirSync(path.dirname(resolvedPath), { recursive: true });
     }
-    this.db = new DatabaseSync(dbPath);
+    this.db = new DatabaseSync(resolvedPath);
     this.db.exec('PRAGMA foreign_keys = ON;');
     this.initSchema();
   }

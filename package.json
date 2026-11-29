@@ -17,6 +17,7 @@
     "test:e2e": "playwright test",
     "secret-scan": "node scripts/secret-scan.mjs",
     "seed:sql": "node scripts/generate-seed-sql.mjs",
+    "smoke:live": "tsx scripts/smoke-live.ts",
     "check": "npm run lint && npm run typecheck && npm run test && npm run secret-scan"
   },
   "dependencies": {

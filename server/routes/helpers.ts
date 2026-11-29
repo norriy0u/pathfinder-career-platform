@@ -91,11 +91,20 @@ export async function runCachedGuardedAI<T>(params: {
 
   const today = new Date().toISOString().slice(0, 10);
   const usage = await params.repo.getAIUsage(params.userId, today);
+  const rpmCacheKey = `rl:rpm:${params.userId}`;
+  const rpmState = await params.repo.getAICache<{ timestamps: number[] }>(rpmCacheKey);
   const gate = checkAndReserveRateLimit({
     userId: params.userId,
     userDailyUsage: usage.user,
     globalDailyRequests: usage.globalRequests,
+    recentTimestampsMs: rpmState?.timestamps ?? null,
   });
+
+  if (gate.allowed && gate.updatedTimestampsMs) {
+    await params.repo.setAICache(rpmCacheKey, 'rate_limit_rpm', 'system', {
+      timestamps: gate.updatedTimestampsMs,
+    });
+  }
 
   if (!gate.allowed) {
     return {
