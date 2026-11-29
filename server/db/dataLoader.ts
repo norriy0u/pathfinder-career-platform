@@ -1,13 +1,30 @@
-import rolesData from '../../data/roles.json' with { type: 'json' };
-import resourcesData from '../../data/resources.json' with { type: 'json' };
-import assessmentItemsData from '../../data/assessment_banks.json' with { type: 'json' };
-import projectTemplatesData from '../../data/project_templates.json' with { type: 'json' };
-import researchSourcesData from '../../data/research_sources.json' with { type: 'json' };
-import opportunityPortalsData from '../../data/opportunity_portals.json' with { type: 'json' };
-import samplePersonasData from '../../data/sample_persona.json' with { type: 'json' };
+import fs from 'node:fs';
+import { createRequire } from 'node:module';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
 import type { AssessmentItem, CuratedRole, FreeResource } from '../../shared/types.js';
 import type { CuratedPortalSeed } from '../domain/opportunityService.js';
 import type { RawProjectTemplate, ResearchSourceItem } from '../domain/gapEngine.js';
+
+const requireJson = createRequire(import.meta.url);
+const DATA_DIR_REL = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../../data');
+
+function loadDataJson<T>(fileName: string, requireFn: () => T): T {
+  try {
+    return requireFn();
+  } catch {
+    const candidates = [
+      path.resolve(process.cwd(), 'data', fileName),
+      path.join(DATA_DIR_REL, fileName),
+    ];
+    for (const candidate of candidates) {
+      if (fs.existsSync(candidate)) {
+        return JSON.parse(fs.readFileSync(candidate, 'utf8')) as T;
+      }
+    }
+    throw new Error(`Unable to locate curated data file: ${fileName}`);
+  }
+}
 
 export interface SamplePersonaBundle {
   advancePersona: {
@@ -80,13 +97,13 @@ let cachedBundle: {
 export function getCuratedData() {
   if (!cachedBundle) {
     cachedBundle = {
-      roles: rolesData as unknown as CuratedRole[],
-      resources: resourcesData as unknown as FreeResource[],
-      assessmentItems: assessmentItemsData as unknown as AssessmentItem[],
-      projectTemplates: projectTemplatesData as unknown as RawProjectTemplate[],
-      researchSources: researchSourcesData as unknown as ResearchSourceItem[],
-      opportunityPortals: opportunityPortalsData as unknown as CuratedPortalSeed[],
-      samplePersonas: samplePersonasData as unknown as SamplePersonaBundle,
+      roles: loadDataJson<CuratedRole[]>('roles.json', () => requireJson('../../data/roles.json') as CuratedRole[]),
+      resources: loadDataJson<FreeResource[]>('resources.json', () => requireJson('../../data/resources.json') as FreeResource[]),
+      assessmentItems: loadDataJson<AssessmentItem[]>('assessment_banks.json', () => requireJson('../../data/assessment_banks.json') as AssessmentItem[]),
+      projectTemplates: loadDataJson<RawProjectTemplate[]>('project_templates.json', () => requireJson('../../data/project_templates.json') as RawProjectTemplate[]),
+      researchSources: loadDataJson<ResearchSourceItem[]>('research_sources.json', () => requireJson('../../data/research_sources.json') as ResearchSourceItem[]),
+      opportunityPortals: loadDataJson<CuratedPortalSeed[]>('opportunity_portals.json', () => requireJson('../../data/opportunity_portals.json') as CuratedPortalSeed[]),
+      samplePersonas: loadDataJson<SamplePersonaBundle>('sample_persona.json', () => requireJson('../../data/sample_persona.json') as SamplePersonaBundle),
     };
   }
   return cachedBundle;
