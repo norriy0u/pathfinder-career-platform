@@ -145,6 +145,7 @@ export function TargetLabPage() {
             size="sm"
             onClick={() => {
               setInputType('pasted_jd');
+              setUrlNotice('');
               setRoleTitle(SAMPLE_JD_PRESET.roleTitle);
               setCompanyName(SAMPLE_JD_PRESET.companyName);
               setRawJdText(SAMPLE_JD_PRESET.rawJdText);

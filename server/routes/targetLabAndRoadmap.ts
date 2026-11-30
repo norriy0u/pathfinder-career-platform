@@ -378,7 +378,7 @@ export async function handleTargetLabAnalyze(params: {
         gaps: topGaps,
         weeklyHours: params.profile.weeklyHours,
       },
-      useFastModel: false,
+      useFastModel: true,
       systemPrompt:
         'Design 2-3 practical, realistic portfolio project recommendations directly addressing the candidate skill gaps and target role requirements. Never claim the company endorses, uses, or mandates these projects, and never promise hiring odds.',
       userPrompt: `Target role: ${jdAnalysis.roleTitle}\nCompany context: ${jdAnalysis.companyName || 'General industry'}\nCandidate weekly hours: ${params.profile.weeklyHours}h/week\nTop gaps/unverified skills: ${topGaps || 'General reinforcement'}\nTools from JD: ${jdAnalysis.toolsAndTech.slice(0, 6).join(', ')}`,

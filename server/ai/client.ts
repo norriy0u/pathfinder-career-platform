@@ -214,6 +214,7 @@ export async function callGroqStructured<T>(params: {
         lastReason = timedOut
           ? 'AI request timed out; using deterministic rule-based output.'
           : 'AI network error; using deterministic rule-based output.';
+        if (timedOut) break;
       }
     }
   }
