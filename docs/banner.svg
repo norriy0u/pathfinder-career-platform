@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 300" width="1200" height="300" role="img" aria-label="PATHFINDER — Career clarity, backed by evidence.">
+  <defs>
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="55%" stop-color="#F6F0E6"/>
+      <stop offset="100%" stop-color="#EEF4F3"/>
+    </linearGradient>
+    <radialGradient id="sunGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#D95D39" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#D95D39" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="tealGlow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#0F766E" stop-opacity="0.14"/>
+      <stop offset="100%" stop-color="#0F766E" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+
+  <rect width="1200" height="300" rx="22" fill="url(#bgGrad)" stroke="#E3D9C8" stroke-width="2"/>
+  <circle cx="1040" cy="45" r="240" fill="url(#sunGlow)"/>
+  <circle cx="160" cy="275" r="220" fill="url(#tealGlow)"/>
+
+  <!-- Decorative compass grid rings on right -->
+  <circle cx="1045" cy="155" r="96" fill="none" stroke="#E2D8C7" stroke-width="1.5" stroke-dasharray="6 6"/>
+  <circle cx="1045" cy="155" r="62" fill="none" stroke="#D5C8B3" stroke-width="1.5"/>
+  <polygon points="1045,86 1061,148 1045,155 1029,148" fill="#D95D39" opacity="0.88"/>
+  <polygon points="1045,224 1061,162 1045,155 1029,162" fill="#1D4E68" opacity="0.82"/>
+  <circle cx="1045" cy="155" r="6" fill="#FAF7F2" stroke="#1A1D2E" stroke-width="2"/>
+
+  <!-- Brand Emblem -->
+  <rect x="68" y="72" width="76" height="76" rx="20" fill="#1D4E68"/>
+  <circle cx="106" cy="110" r="24" fill="none" stroke="#FAF7F2" stroke-width="2.5" opacity="0.9"/>
+  <polygon points="106,89 114,109 106,114 98,109" fill="#D95D39"/>
+  <polygon points="106,131 114,111 106,106 98,111" fill="#FAF7F2"/>
+  <circle cx="106" cy="110" r="3" fill="#1D4E68"/>
+
+  <!-- Typography -->
+  <text x="168" y="92" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="13" font-weight="700" letter-spacing="2.2" fill="#0F766E">
+    EVIDENCE-FIRST CAREER DEVELOPMENT PLATFORM
+  </text>
+  <text x="168" y="150" font-family="Georgia, 'Times New Roman', serif" font-size="54" font-weight="700" letter-spacing="-0.8" fill="#1A1D2E">
+    PATHFINDER
+  </text>
+  <text x="168" y="190" font-family="system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif" font-size="20" font-weight="500" fill="#4E546C">
+    Career clarity, backed by evidence — from exploration to verifiable proof.
+  </text>
+
+  <!-- Feature Pills -->
+  <g transform="translate(168, 218)">
+    <rect x="0" y="0" width="212" height="34" rx="17" fill="#E6F6F4" stroke="#B0DFDA" stroke-width="1.2"/>
+    <text x="106" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#0F766E">Target Lab · JD vs Evidence</text>
+
+    <rect x="226" y="0" width="232" height="34" rx="17" fill="#FFF1E8" stroke="#F4C9B3" stroke-width="1.2"/>
+    <text x="342" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#B84320">Discover &amp; Advance Journeys</text>
+
+    <rect x="472" y="0" width="268" height="34" rx="17" fill="#EAEFF6" stroke="#C5D2E4" stroke-width="1.2"/>
+    <text x="606" y="22" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600" fill="#1D4E68">Groq LPU · Supabase RLS · AI-Off Safe</text>
+  </g>
+</svg>
